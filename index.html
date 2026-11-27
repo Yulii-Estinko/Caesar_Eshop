@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="sk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CAESAR — Vintage & Designer Marketplace</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#" aria-label="CAESAR domov">CAESAR</a>
+
+      <button class="search-icon" type="button" aria-label="Vyhľadať produkty">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="10.5" cy="10.5" r="6.5"></circle>
+          <path d="M15.5 15.5 21 21"></path>
+        </svg>
+      </button>
+
+      <form class="search" id="search-form" role="search">
+        <label class="sr-only" for="search-input">Vyhľadať produkty</label>
+        <input id="search-input" type="search" placeholder="Hľadať vintage a dizajnérsku módu..." autocomplete="off" />
+        <button type="submit">HĽADAŤ</button>
+      </form>
+
+      <nav class="header-actions" aria-label="Hlavná navigácia">
+        <a class="outline-button" href="signup.html">PRIHLÁSIŤ SA</a>
+        <a class="outline-button" href="sell.html">PREDÁVAŤ</a>
+      </nav>
+
+      <a class="profile-button" href="profile.html" aria-label="Profil používateľa">
+        <svg viewBox="0 0 48 48" aria-hidden="true">
+          <circle cx="24" cy="24" r="22"></circle>
+          <circle cx="24" cy="18" r="6.5"></circle>
+          <path d="M12 38c1.1-7.2 5.6-11 12-11s10.9 3.8 12 11"></path>
+        </svg>
+      </a>
+    </header>
+
+    <main>
+      <section class="catalog-section" aria-labelledby="menswear-heading">
+        <h1 id="menswear-heading">Pánska móda</h1>
+        <div class="product-grid" id="menswear-grid">
+          <article class="product-card" data-name="Balenciaga Logo T-Shirt">
+            <a class="product-image" href="#" aria-label="Balenciaga Logo T-Shirt">
+              <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=900&q=85" alt="Béžové tričko Balenciaga" />
+            </a>
+            <div class="product-info">
+              <h2>Balenciaga Logo T-Shirt</h2>
+              <p>€520</p>
+            </div>
+          </article>
+
+          <article class="product-card" data-name="Stone Island Shadow Bomber Jacket">
+            <a class="product-image" href="#" aria-label="Stone Island Shadow Bomber Jacket">
+              <img src="https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=900&q=85" alt="Čierna bomber bunda" />
+            </a>
+            <div class="product-info">
+              <h2>Stone Island Shadow Bomber Jacket</h2>
+              <p>€680</p>
+            </div>
+          </article>
+
+          <article class="product-card" data-name="Levi's 501 Vintage Jeans">
+            <a class="product-image" href="#" aria-label="Levi's 501 Vintage Jeans">
+              <img src="https://images.unsplash.com/photo-1542272604-787c3835535d?auto=format&fit=crop&w=900&q=85" alt="Vintage modré rifle Levi's" />
+            </a>
+            <div class="product-info">
+              <h2>Levi's 501 Vintage Jeans</h2>
+              <p>€145</p>
+            </div>
+          </article>
+
+          <article class="product-card" data-name="Nike x Travis Scott Air Jordan 1 Low">
+            <a class="product-image" href="#" aria-label="Nike x Travis Scott Air Jordan 1 Low">
+              <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=900&q=85" alt="Čierne tenisky Nike" />
+            </a>
+            <div class="product-info">
+              <h2>Nike x Travis Scott Air Jordan 1 Low</h2>
+              <p>€790</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="catalog-section" aria-labelledby="womenswear-heading">
+        <h2 id="womenswear-heading">Dámska móda</h2>
+        <div class="product-grid" id="womenswear-grid">
+          <article class="product-card" data-name="Dior Vintage Wool Jacket">
+            <a class="product-image" href="#" aria-label="Dior Vintage Wool Jacket">
+              <img src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=900&q=85" alt="Dámska zelená vintage bunda" />
+            </a>
+            <div class="product-info">
+              <h2>Dior Vintage Wool Jacket</h2>
+              <p>€1,250</p>
+            </div>
+          </article>
+
+          <article class="product-card" data-name="Vivienne Westwood Corset Top">
+            <a class="product-image" href="#" aria-label="Vivienne Westwood Corset Top">
+              <img src="https://images.unsplash.com/photo-1566206091558-7f218b696731?auto=format&fit=crop&w=900&q=85" alt="Čierny dámsky top" />
+            </a>
+            <div class="product-info">
+              <h2>Vivienne Westwood Corset Top</h2>
+              <p>€340</p>
+            </div>
+          </article>
+
+          <article class="product-card" data-name="Miu Miu Pleated Mini Skirt">
+            <a class="product-image" href="#" aria-label="Miu Miu Pleated Mini Skirt">
+              <img src="https://images.unsplash.com/photo-1583496661160-fb5886a0aaaa?auto=format&fit=crop&w=900&q=85" alt="Dámska plisovaná sukně" />
+            </a>
+            <div class="product-info">
+              <h2>Miu Miu Pleated Mini Skirt</h2>
+              <p>€420</p>
+            </div>
+          </article>
+
+          <article class="product-card" data-name="Alexander McQueen Court Sneakers">
+            <a class="product-image" href="#" aria-label="Alexander McQueen Court Sneakers">
+              <img src="https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=900&q=85" alt="Biele dámske tenisky" />
+            </a>
+            <div class="product-info">
+              <h2>Alexander McQueen Court Sneakers</h2>
+              <p>€310</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <p class="no-results" id="no-results" hidden>Pre zadaný výraz sa nenašli žiadne produkty.</p>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>

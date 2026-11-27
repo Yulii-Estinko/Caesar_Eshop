@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="sk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Pridajte svoj vintage alebo dizajnérsky kúsok na CAESAR." />
+    <title>Pridať produkt — CAESAR</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="sell-page">
+    <header class="sell-header">
+      <a class="auth-brand" href="index.html" aria-label="CAESAR — úvodná stránka">CAESAR</a>
+    </header>
+
+    <main class="sell-main">
+      <h1>Pridať produkt</h1>
+      <form class="sell-form" id="sell-form">
+        <section class="sell-section" aria-labelledby="photos-heading">
+          <h2 id="photos-heading">Fotografie</h2>
+          <label class="photo-drop" for="photos">
+            <input class="sr-only" id="photos" name="photos" type="file" accept="image/*" multiple required />
+            <strong>Pridajte fotografie produktu</strong>
+            <span>Vyberte jednu alebo viac fotografií</span>
+          </label>
+          <div class="photo-previews" id="photo-previews" aria-live="polite"></div>
+        </section>
+
+        <section class="sell-section" aria-labelledby="details-heading">
+          <h2 id="details-heading">Informácie o produkte</h2>
+          <div class="sell-fields">
+            <label class="field-wide" for="title">
+              Názov produktu
+              <input id="title" name="title" type="text" maxlength="100" required />
+            </label>
+
+            <label for="category">
+              Kategória
+              <select id="category" name="category" required>
+                <option value="" selected disabled>Vyberte kategóriu</option>
+                <option>Oblečenie</option>
+                <option>Obuv</option>
+                <option>Tašky a doplnky</option>
+                <option>Šperky</option>
+              </select>
+            </label>
+
+            <label for="brand">
+              Značka
+              <input id="brand" name="brand" type="text" maxlength="60" required />
+            </label>
+
+            <label for="size">
+              Veľkosť
+              <input id="size" name="size" type="text" maxlength="20" required />
+            </label>
+
+            <label for="condition">
+              Stav
+              <select id="condition" name="condition" required>
+                <option value="" selected disabled>Vyberte stav</option>
+                <option>Nové s visačkou</option>
+                <option>Veľmi dobrý</option>
+                <option>Dobrý</option>
+                <option>Viditeľne nosené</option>
+              </select>
+            </label>
+
+            <label for="color">
+              Farba
+              <input id="color" name="color" type="text" maxlength="40" required />
+            </label>
+
+            <label for="price">
+              Cena (€)
+              <input id="price" name="price" type="number" min="0.01" step="0.01" inputmode="decimal" required />
+            </label>
+
+            <label class="field-wide" for="description">
+              Popis
+              <textarea id="description" name="description" maxlength="1000" required></textarea>
+            </label>
+          </div>
+        </section>
+
+        <button class="sell-submit" type="submit">PRIDAŤ PRODUKT</button>
+        <p class="sell-message" id="sell-message" role="status" hidden>
+          Ponuky zatiaľ nie je možné publikovať — formulár nie je prepojený s backendom.
+        </p>
+      </form>
+      <a class="auth-back" href="index.html">Späť do obchodu</a>
+    </main>
+
+    <script>
+      const photoInput = document.querySelector("#photos");
+      const photoPreviews = document.querySelector("#photo-previews");
+
+      photoInput.addEventListener("change", () => {
+        photoPreviews.querySelectorAll("img").forEach((image) => URL.revokeObjectURL(image.src));
+        photoPreviews.replaceChildren();
+        Array.from(photoInput.files).forEach((file) => {
+          const image = document.createElement("img");
+          image.src = URL.createObjectURL(file);
+          image.alt = `Náhľad fotografie: ${file.name}`;
+          photoPreviews.append(image);
+        });
+      });
+
+      document.querySelector("#sell-form").addEventListener("submit", (event) => {
+        event.preventDefault();
+        document.querySelector("#sell-message").hidden = false;
+      });
+    </script>
+  </body>
+</html>

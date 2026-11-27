@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="sk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Prihláste sa do CAESAR — marketplace vintage a dizajnérskej módy." />
+    <title>Prihlásenie — CAESAR</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="auth-page">
+    <header class="auth-header">
+      <a class="auth-brand" href="index.html" aria-label="CAESAR — úvodná stránka">CAESAR</a>
+    </header>
+
+    <main class="auth-main">
+      <div>
+        <form class="auth-form" id="login-form">
+          <label for="email">
+            E-mail
+            <input id="email" name="email" type="email" autocomplete="email" required />
+          </label>
+          <label for="password">
+            Heslo
+            <input id="password" name="password" type="password" autocomplete="current-password" required />
+          </label>
+          <button type="submit">PRIHLÁSIŤ SA</button>
+          <p class="auth-message" id="login-message" role="status" hidden>
+            Prihlásenie zatiaľ nie je prepojené s používateľským účtom.
+          </p>
+        </form>
+        <a class="auth-back" href="index.html">Späť do obchodu</a>
+      </div>
+    </main>
+
+    <script>
+      document.querySelector("#login-form").addEventListener("submit", (event) => {
+        event.preventDefault();
+        document.querySelector("#login-message").hidden = false;
+      });
+    </script>
+  </body>
+</html>
