@@ -11,8 +11,33 @@
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body class="profile-page">
-    <header class="profile-header">
-      <a class="auth-brand" href="index.html" aria-label="CAESAR — úvodná stránka">CAESAR</a>
+    <header class="site-header">
+      <a class="brand" href="index.html" aria-label="CAESAR — úvodná stránka">CAESAR</a>
+      <form class="search" id="search-form" role="search">
+        <button class="search-icon" type="submit" aria-label="Hľadať">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="10.5" cy="10.5" r="6.5"></circle>
+            <path d="M15.5 15.5 21 21"></path>
+          </svg>
+        </button>
+        <label class="sr-only" for="search-input">Vyhľadať produkty</label>
+        <input id="search-input" type="search" placeholder="Search..." autocomplete="off" />
+        <button type="submit">SEARCH</button>
+      </form>
+      <nav class="header-actions" aria-label="Hlavná navigácia">
+        <a class="outline-button" href="signup.html">SIGN UP</a>
+        <a class="chat-link" href="#" title="Messages">
+          <img src="chat_icon.jpg" alt="Chat">
+        </a>
+        <a class="outline-button" href="sell.html">SELL</a>
+      </nav>
+      <a class="profile-button" href="profile.html" aria-label="Profil používateľa">
+        <svg viewBox="0 0 48 48" aria-hidden="true">
+          <circle cx="24" cy="24" r="22"></circle>
+          <circle cx="24" cy="18" r="6.5"></circle>
+          <path d="M12 38c1.1-7.2 5.6-11 12-11s10.9 3.8 12 11"></path>
+        </svg>
+      </a>
     </header>
 
     <main class="profile-main">
