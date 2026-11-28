@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="sk">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Používateľský profil na CAESAR." />
-    <title>Profil používateľa — CAESAR</title>
+    <meta name="description" content="Your CAESAR user profile." />
+    <title>User Profile — CAESAR</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet" />
@@ -12,26 +12,26 @@
   </head>
   <body class="profile-page">
     <header class="site-header">
-      <a class="brand" href="index.html" aria-label="CAESAR — úvodná stránka">CAESAR</a>
+      <a class="brand" href="index.html" aria-label="CAESAR — home">CAESAR</a>
       <form class="search" id="search-form" role="search">
-        <button class="search-icon" type="submit" aria-label="Hľadať">
+        <button class="search-icon" type="submit" aria-label="Search">
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <circle cx="10.5" cy="10.5" r="6.5"></circle>
             <path d="M15.5 15.5 21 21"></path>
           </svg>
         </button>
-        <label class="sr-only" for="search-input">Vyhľadať produkty</label>
+        <label class="sr-only" for="search-input">Search products</label>
         <input id="search-input" type="search" placeholder="Search..." autocomplete="off" />
         <button type="submit">SEARCH</button>
       </form>
-      <nav class="header-actions" aria-label="Hlavná navigácia">
+      <nav class="header-actions" aria-label="Main navigation">
         <a class="outline-button" href="signup.html">SIGN UP</a>
         <a href="#" style="margin: 0 15px; display: inline-flex; align-items: center; vertical-align: middle;" title="Messages">
           <img src="chat_icon.jpg" alt="Chat" width="44" height="44" style="width: 44px !important; height: 44px !important; max-width: none !important; display: block; object-fit: contain;">
         </a>
         <a class="outline-button" href="sell.html">SELL</a>
       </nav>
-      <a class="profile-button" href="profile.html" aria-label="Profil používateľa">
+      <a class="profile-button" href="profile.html" aria-label="User profile">
         <svg viewBox="0 0 48 48" aria-hidden="true">
           <circle cx="24" cy="24" r="22"></circle>
           <circle cx="24" cy="18" r="6.5"></circle>
@@ -42,56 +42,56 @@
 
     <main class="profile-main">
       <section class="profile-overview" aria-labelledby="profile-name">
-        <svg class="profile-avatar" viewBox="0 0 100 100" role="img" aria-label="Predvolený profilový obrázok">
+        <svg class="profile-avatar" viewBox="0 0 100 100" role="img" aria-label="Default profile picture">
           <circle cx="50" cy="50" r="48"></circle>
           <circle cx="50" cy="36" r="15"></circle>
           <path d="M22 84c3-18 13-27 28-27s25 9 28 27"></path>
         </svg>
 
         <div class="profile-identity">
-          <h1 id="profile-name">Používateľ CAESAR</h1>
-          <p>0 transakcií</p>
+          <h1 id="profile-name">CAESAR User</h1>
+          <p>0 transactions</p>
         </div>
 
         <dl class="profile-stat">
-          <dt>Sledujúci</dt>
+          <dt>Followers</dt>
           <dd>0</dd>
         </dl>
         <dl class="profile-stat">
-          <dt>Sledovaní</dt>
+          <dt>Following</dt>
           <dd>0</dd>
         </dl>
 
-        <a class="outline-button profile-new-listing" href="sell.html">NOVÁ PONUKA</a>
+        <a class="outline-button profile-new-listing" href="sell.html">NEW LISTING</a>
       </section>
 
-      <nav class="profile-tabs" aria-label="Sekcie profilu">
-        <button type="button" data-panel="selling" aria-controls="panel-selling" aria-pressed="true">PREDÁVA SA</button>
-        <button type="button" data-panel="favorites" aria-controls="panel-favorites" aria-pressed="false">OBĽÚBENÉ</button>
-        <button type="button" data-panel="saved" aria-controls="panel-saved" aria-pressed="false">ULOŽENÉ</button>
-        <button type="button" data-panel="purchases" aria-controls="panel-purchases" aria-pressed="false">NÁKUPY</button>
+      <nav class="profile-tabs" aria-label="Profile sections">
+        <button type="button" data-panel="selling" aria-controls="panel-selling" aria-pressed="true">SELLING</button>
+        <button type="button" data-panel="favorites" aria-controls="panel-favorites" aria-pressed="false">FAVORITES</button>
+        <button type="button" data-panel="saved" aria-controls="panel-saved" aria-pressed="false">SAVED</button>
+        <button type="button" data-panel="purchases" aria-controls="panel-purchases" aria-pressed="false">PURCHASES</button>
       </nav>
 
       <section class="profile-panel" id="panel-selling" aria-labelledby="panel-selling-title">
         <div class="profile-empty-state" id="profile-empty-state">
-          <h2 id="panel-selling-title">Žiadne aktívne ponuky</h2>
-          <p>Pridajte svoj prvý kúsok do ponuky CAESAR.</p>
-          <a href="sell.html">Pridať produkt</a>
+          <h2 id="panel-selling-title">No active listings</h2>
+          <p>Add your first item to the CAESAR marketplace.</p>
+          <a href="sell.html">Add Product</a>
         </div>
         <div class="profile-listing-grid" id="profile-listing-grid" hidden></div>
         <p class="profile-storage-message" id="profile-storage-message" role="status" hidden></p>
       </section>
       <section class="profile-panel" id="panel-favorites" aria-labelledby="panel-favorites-title" hidden>
-        <h2 id="panel-favorites-title">Zatiaľ nemáte obľúbené produkty</h2>
-        <p>Produkty, ktoré označíte ako obľúbené, nájdete tu.</p>
+        <h2 id="panel-favorites-title">No favorites yet</h2>
+        <p>Products you mark as favorites will appear here.</p>
       </section>
       <section class="profile-panel" id="panel-saved" aria-labelledby="panel-saved-title" hidden>
-        <h2 id="panel-saved-title">Zatiaľ nemáte uložené produkty</h2>
-        <p>Uložené produkty sa zobrazia v tejto sekcii.</p>
+        <h2 id="panel-saved-title">No saved products yet</h2>
+        <p>Your saved products will appear in this section.</p>
       </section>
       <section class="profile-panel" id="panel-purchases" aria-labelledby="panel-purchases-title" hidden>
-        <h2 id="panel-purchases-title">Zatiaľ nemáte žiadne nákupy</h2>
-        <p>Históriu nákupov nájdete v tejto sekcii.</p>
+        <h2 id="panel-purchases-title">No purchases yet</h2>
+        <p>Your purchase history will appear in this section.</p>
       </section>
     </main>
 

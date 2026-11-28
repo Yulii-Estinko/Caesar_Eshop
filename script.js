@@ -8,7 +8,7 @@ function getUserListings() {
 
   const listings = JSON.parse(savedListings);
   if (!Array.isArray(listings) || listings.some((listing) => !listing || typeof listing !== "object" || typeof listing.id !== "string")) {
-    throw new Error("Uložené ponuky majú neplatný formát.");
+    throw new Error("Saved listings have an invalid format.");
   }
 
   return listings;
@@ -23,14 +23,14 @@ function readImageAsDataUrl(file) {
     const reader = new FileReader();
     reader.addEventListener("load", () => {
       if (typeof reader.result !== "string") {
-        reject(new Error("Fotografiu sa nepodarilo načítať."));
+        reject(new Error("Could not load the photo."));
         return;
       }
 
       resolve(reader.result);
     });
     reader.addEventListener("error", () => {
-      reject(new Error("Fotografiu sa nepodarilo načítať."));
+      reject(new Error("Could not load the photo."));
     });
     reader.readAsDataURL(file);
   });
@@ -102,7 +102,7 @@ function initSellForm() {
     }
 
     if (!file.type.startsWith("image/")) {
-      showMessage("Vyberte prosím súbor s obrázkom.");
+      showMessage("Please select an image file.");
       photoInput.value = "";
       return;
     }
@@ -110,7 +110,7 @@ function initSellForm() {
     try {
       const image = document.createElement("img");
       image.src = await readImageAsDataUrl(file);
-      image.alt = `Náhľad fotografie: ${file.name}`;
+      image.alt = `Photo preview: ${file.name}`;
       photoPreviews.append(image);
     } catch (error) {
       showMessage(error.message);
@@ -126,7 +126,7 @@ function initSellForm() {
       const formData = new FormData(form);
       const [photo] = photoInput.files;
       if (photo && !photo.type.startsWith("image/")) {
-        throw new Error("Vyberte prosím súbor s obrázkom.");
+        throw new Error("Please select an image file.");
       }
 
       const image = photo ? await readImageAsDataUrl(photo) : "";
@@ -147,7 +147,7 @@ function initSellForm() {
       saveUserListings([...listings, listing]);
       window.location.assign("profile.html");
     } catch (error) {
-      showMessage(error.message || "Produkt sa nepodarilo uložiť. Skúste to znova.");
+      showMessage(error.message || "Could not save the product. Please try again.");
     } finally {
       submitButton.disabled = false;
     }
@@ -185,10 +185,10 @@ function initProfile() {
         if (typeof listing.image === "string" && listing.image.startsWith("data:image/")) {
           const image = document.createElement("img");
           image.src = listing.image;
-          image.alt = listing.title || "Fotografia produktu";
+          image.alt = listing.title || "Product photo";
           imageContainer.append(image);
         } else {
-          imageContainer.setAttribute("aria-label", "Predvolený sivý placeholder");
+          imageContainer.setAttribute("aria-label", "Default gray placeholder");
         }
 
         const info = document.createElement("div");
@@ -199,7 +199,7 @@ function initProfile() {
         const title = document.createElement("p");
         title.textContent = listing.title || "";
         const size = document.createElement("p");
-        size.textContent = `Veľkosť: ${listing.size || ""}`;
+        size.textContent = `Size: ${listing.size || ""}`;
         const price = document.createElement("strong");
         price.textContent = `${listing.price || ""} €`;
 
@@ -207,8 +207,8 @@ function initProfile() {
         removeButton.className = "profile-listing-delete";
         removeButton.type = "button";
         removeButton.dataset.deleteListing = listing.id;
-        removeButton.textContent = "Odstrániť";
-        removeButton.setAttribute("aria-label", `Odstrániť ponuku ${listing.title || ""}`);
+        removeButton.textContent = "Remove";
+        removeButton.setAttribute("aria-label", `Remove listing ${listing.title || ""}`);
 
         info.append(brand, title, size, price, removeButton);
         card.append(imageContainer, info);
@@ -217,7 +217,7 @@ function initProfile() {
 
       showStorageMessage("");
     } catch (error) {
-      showStorageMessage(error.message || "Uložené ponuky sa nepodarilo načítať.");
+      showStorageMessage(error.message || "Could not load saved listings.");
     }
   };
 
@@ -232,7 +232,7 @@ function initProfile() {
       saveUserListings(remainingListings);
       renderListings();
     } catch (error) {
-      showStorageMessage(error.message || "Ponuku sa nepodarilo odstrániť.");
+      showStorageMessage(error.message || "Could not remove the listing.");
     }
   });
 

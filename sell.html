@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="sk">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Pridajte svoj vintage alebo dizajnérsky kúsok na CAESAR." />
-    <title>Pridať produkt — CAESAR</title>
+    <meta name="description" content="List your vintage or designer item on CAESAR." />
+    <title>Add Product — CAESAR</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet" />
@@ -12,26 +12,26 @@
   </head>
   <body class="sell-page">
     <header class="site-header">
-      <a class="brand" href="index.html" aria-label="CAESAR — úvodná stránka">CAESAR</a>
+      <a class="brand" href="index.html" aria-label="CAESAR — home">CAESAR</a>
       <form class="search" id="search-form" role="search">
-        <button class="search-icon" type="submit" aria-label="Hľadať">
+        <button class="search-icon" type="submit" aria-label="Search">
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <circle cx="10.5" cy="10.5" r="6.5"></circle>
             <path d="M15.5 15.5 21 21"></path>
           </svg>
         </button>
-        <label class="sr-only" for="search-input">Vyhľadať produkty</label>
+        <label class="sr-only" for="search-input">Search products</label>
         <input id="search-input" type="search" placeholder="Search..." autocomplete="off" />
         <button type="submit">SEARCH</button>
       </form>
-      <nav class="header-actions" aria-label="Hlavná navigácia">
+      <nav class="header-actions" aria-label="Main navigation">
         <a class="outline-button" href="signup.html">SIGN UP</a>
         <a href="#" style="margin: 0 15px; display: inline-flex; align-items: center; vertical-align: middle;" title="Messages">
           <img src="chat_icon.jpg" alt="Chat" width="44" height="44" style="width: 44px !important; height: 44px !important; max-width: none !important; display: block; object-fit: contain;">
         </a>
         <a class="outline-button" href="sell.html">SELL</a>
       </nav>
-      <a class="profile-button" href="profile.html" aria-label="Profil používateľa">
+      <a class="profile-button" href="profile.html" aria-label="User profile">
         <svg viewBox="0 0 48 48" aria-hidden="true">
           <circle cx="24" cy="24" r="22"></circle>
           <circle cx="24" cy="18" r="6.5"></circle>
@@ -41,79 +41,115 @@
     </header>
 
     <main class="sell-main">
-      <h1>Pridať produkt</h1>
+      <h1>Add Product</h1>
       <form class="sell-form" id="sell-form">
         <section class="sell-section" aria-labelledby="photos-heading">
-          <h2 id="photos-heading">Fotografie</h2>
+          <h2 id="photos-heading">Photos</h2>
           <label class="photo-drop" for="photos">
             <input class="sr-only" id="photos" name="photos" type="file" accept="image/*" />
-            <strong>Pridajte fotografie produktu</strong>
-            <span>Vyberte fotografiu produktu (voliteľné)</span>
+            <strong>Add product photos</strong>
+            <span>Select product photos (optional)</span>
           </label>
           <div class="photo-previews" id="photo-previews" aria-live="polite"></div>
         </section>
 
         <section class="sell-section" aria-labelledby="details-heading">
-          <h2 id="details-heading">Informácie o produkte</h2>
+          <h2 id="details-heading">Product Details</h2>
           <div class="sell-fields">
             <label class="field-wide" for="title">
-              Názov produktu
+              Product Name
               <input id="title" name="title" type="text" maxlength="100" required />
             </label>
 
             <label for="category">
-              Kategória
+              Category
               <select id="category" name="category" required>
-                <option value="" selected disabled>Vyberte kategóriu</option>
-                <option>Oblečenie</option>
-                <option>Obuv</option>
-                <option>Tašky a doplnky</option>
-                <option>Šperky</option>
+                <option value="" selected disabled>Select a category</option>
+                <option>Clothing</option>
+                <option>Shoes</option>
+                <option>Bags and Accessories</option>
+                <option>Jewelry</option>
               </select>
             </label>
 
             <label for="brand">
-              Značka
-              <input id="brand" name="brand" type="text" maxlength="60" required />
+              Brand
+              <select id="brand" name="brand" required>
+                <option value="" selected disabled>Select a brand</option>
+                <option>Salvatore Ferragamo</option>
+                <option>Stone Island</option>
+                <option>A.S.98</option>
+                <option>Amiri</option>
+                <option>Billabong</option>
+                <option>Christian Louboutin</option>
+                <option>Marithe &amp; Francois Girbaud</option>
+                <option>Dior</option>
+                <option>GGL</option>
+                <option>Balenciaga</option>
+                <option>Burberry</option>
+                <option>Loro Piana</option>
+                <option>Other</option>
+              </select>
             </label>
 
             <label for="size">
-              Veľkosť
-              <input id="size" name="size" type="text" maxlength="20" required />
+              Size
+              <select id="size" name="size" required>
+                <option value="" selected disabled>Select a size</option>
+                <option>XS</option>
+                <option>S</option>
+                <option>M</option>
+                <option>L</option>
+                <option>XL</option>
+                <option>XXL</option>
+              </select>
             </label>
 
             <label for="condition">
-              Stav
+              Condition
               <select id="condition" name="condition" required>
-                <option value="" selected disabled>Vyberte stav</option>
-                <option>Nové s visačkou</option>
-                <option>Veľmi dobrý</option>
-                <option>Dobrý</option>
-                <option>Viditeľne nosené</option>
+                <option value="" selected disabled>Select a condition</option>
+                <option>New with tags</option>
+                <option>Very good</option>
+                <option>Good</option>
+                <option>Well worn</option>
               </select>
             </label>
 
             <label for="color">
-              Farba
-              <input id="color" name="color" type="text" maxlength="40" required />
+              Color
+              <select id="color" name="color" required>
+                <option value="" selected disabled>Select a color</option>
+                <option>Black</option>
+                <option>White</option>
+                <option>Grey</option>
+                <option>Red</option>
+                <option>Orange</option>
+                <option>Yellow</option>
+                <option>Green</option>
+                <option>Blue</option>
+                <option>Purple</option>
+                <option>Pink</option>
+                <option>Rainbow / Multicolor</option>
+              </select>
             </label>
 
             <label for="price">
-              Cena (€)
+              Price (€)
               <input id="price" name="price" type="number" min="0.01" step="0.01" inputmode="decimal" required />
             </label>
 
             <label class="field-wide" for="description">
-              Popis
+              Description
               <textarea id="description" name="description" maxlength="1000" required></textarea>
             </label>
           </div>
         </section>
 
-        <button class="sell-submit" type="submit">PRIDAŤ PRODUKT</button>
+        <button class="sell-submit" type="submit">ADD PRODUCT</button>
         <p class="sell-message" id="sell-message" role="status" hidden></p>
       </form>
-      <a class="auth-back" href="index.html">Späť do obchodu</a>
+      <a class="auth-back" href="index.html">Back to shop</a>
     </main>
 
     <script src="script.js"></script>

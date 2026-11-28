@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="sk">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Prihláste sa do CAESAR — marketplace vintage a dizajnérskej módy." />
-    <title>Prihlásenie — CAESAR</title>
+    <meta name="description" content="Sign in to CAESAR — a marketplace for vintage and designer fashion." />
+    <title>Sign In — CAESAR</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet" />
@@ -12,26 +12,26 @@
   </head>
   <body class="auth-page">
     <header class="site-header">
-      <a class="brand" href="index.html" aria-label="CAESAR — úvodná stránka">CAESAR</a>
+      <a class="brand" href="index.html" aria-label="CAESAR — home">CAESAR</a>
       <form class="search" id="search-form" role="search">
-        <button class="search-icon" type="submit" aria-label="Hľadať">
+        <button class="search-icon" type="submit" aria-label="Search">
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <circle cx="10.5" cy="10.5" r="6.5"></circle>
             <path d="M15.5 15.5 21 21"></path>
           </svg>
         </button>
-        <label class="sr-only" for="search-input">Vyhľadať produkty</label>
+        <label class="sr-only" for="search-input">Search products</label>
         <input id="search-input" type="search" placeholder="Search..." autocomplete="off" />
         <button type="submit">SEARCH</button>
       </form>
-      <nav class="header-actions" aria-label="Hlavná navigácia">
+      <nav class="header-actions" aria-label="Main navigation">
         <a class="outline-button" href="signup.html">SIGN UP</a>
         <a href="#" style="margin: 0 15px; display: inline-flex; align-items: center; vertical-align: middle;" title="Messages">
           <img src="chat_icon.jpg" alt="Chat" width="44" height="44" style="width: 44px !important; height: 44px !important; max-width: none !important; display: block; object-fit: contain;">
         </a>
         <a class="outline-button" href="sell.html">SELL</a>
       </nav>
-      <a class="profile-button" href="profile.html" aria-label="Profil používateľa">
+      <a class="profile-button" href="profile.html" aria-label="User profile">
         <svg viewBox="0 0 48 48" aria-hidden="true">
           <circle cx="24" cy="24" r="22"></circle>
           <circle cx="24" cy="18" r="6.5"></circle>
@@ -44,19 +44,19 @@
       <div>
         <form class="auth-form" id="login-form">
           <label for="email">
-            E-mail
+            Email
             <input id="email" name="email" type="email" autocomplete="email" required />
           </label>
           <label for="password">
-            Heslo
+            Password
             <input id="password" name="password" type="password" autocomplete="current-password" required />
           </label>
-          <button type="submit">PRIHLÁSIŤ SA</button>
+          <button type="submit">SIGN IN</button>
           <p class="auth-message" id="login-message" role="status" hidden>
-            Prihlásenie zatiaľ nie je prepojené s používateľským účtom.
+            Sign-in is not connected to a user account yet.
           </p>
         </form>
-        <a class="auth-back" href="index.html">Späť do obchodu</a>
+        <a class="auth-back" href="index.html">Back to shop</a>
       </div>
     </main>
 
