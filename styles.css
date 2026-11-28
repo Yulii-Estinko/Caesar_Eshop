@@ -164,8 +164,34 @@ a {
 
 .header-actions {
   display: flex;
+  align-items: center;
   gap: clamp(16px, 4vw, 60px);
   margin-left: 0;
+}
+
+.chat-link {
+  display: inline-flex;
+  width: 22px;
+  height: 42px;
+  align-items: center;
+  justify-content: center;
+  color: #111111;
+  text-decoration: none;
+  transition: color 150ms ease;
+}
+
+.chat-link svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.chat-link:hover {
+  color: #767676;
 }
 
 .outline-button {
