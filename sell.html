@@ -21,9 +21,9 @@
         <section class="sell-section" aria-labelledby="photos-heading">
           <h2 id="photos-heading">Fotografie</h2>
           <label class="photo-drop" for="photos">
-            <input class="sr-only" id="photos" name="photos" type="file" accept="image/*" multiple required />
+            <input class="sr-only" id="photos" name="photos" type="file" accept="image/*" />
             <strong>Pridajte fotografie produktu</strong>
-            <span>Vyberte jednu alebo viac fotografií</span>
+            <span>Vyberte fotografiu produktu (voliteľné)</span>
           </label>
           <div class="photo-previews" id="photo-previews" aria-live="polite"></div>
         </section>
@@ -86,32 +86,11 @@
         </section>
 
         <button class="sell-submit" type="submit">PRIDAŤ PRODUKT</button>
-        <p class="sell-message" id="sell-message" role="status" hidden>
-          Ponuky zatiaľ nie je možné publikovať — formulár nie je prepojený s backendom.
-        </p>
+        <p class="sell-message" id="sell-message" role="status" hidden></p>
       </form>
       <a class="auth-back" href="index.html">Späť do obchodu</a>
     </main>
 
-    <script>
-      const photoInput = document.querySelector("#photos");
-      const photoPreviews = document.querySelector("#photo-previews");
-
-      photoInput.addEventListener("change", () => {
-        photoPreviews.querySelectorAll("img").forEach((image) => URL.revokeObjectURL(image.src));
-        photoPreviews.replaceChildren();
-        Array.from(photoInput.files).forEach((file) => {
-          const image = document.createElement("img");
-          image.src = URL.createObjectURL(file);
-          image.alt = `Náhľad fotografie: ${file.name}`;
-          photoPreviews.append(image);
-        });
-      });
-
-      document.querySelector("#sell-form").addEventListener("submit", (event) => {
-        event.preventDefault();
-        document.querySelector("#sell-message").hidden = false;
-      });
-    </script>
+    <script src="script.js"></script>
   </body>
 </html>

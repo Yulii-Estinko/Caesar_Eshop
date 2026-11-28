@@ -48,9 +48,13 @@
       </nav>
 
       <section class="profile-panel" id="panel-selling" aria-labelledby="panel-selling-title">
-        <h2 id="panel-selling-title">Žiadne aktívne ponuky</h2>
-        <p>Pridajte svoj prvý kúsok do ponuky CAESAR.</p>
-        <a href="sell.html">Pridať produkt</a>
+        <div class="profile-empty-state" id="profile-empty-state">
+          <h2 id="panel-selling-title">Žiadne aktívne ponuky</h2>
+          <p>Pridajte svoj prvý kúsok do ponuky CAESAR.</p>
+          <a href="sell.html">Pridať produkt</a>
+        </div>
+        <div class="profile-listing-grid" id="profile-listing-grid" hidden></div>
+        <p class="profile-storage-message" id="profile-storage-message" role="status" hidden></p>
       </section>
       <section class="profile-panel" id="panel-favorites" aria-labelledby="panel-favorites-title" hidden>
         <h2 id="panel-favorites-title">Zatiaľ nemáte obľúbené produkty</h2>
@@ -66,19 +70,6 @@
       </section>
     </main>
 
-    <script>
-      const profileTabs = document.querySelectorAll(".profile-tabs button");
-      const profilePanels = document.querySelectorAll(".profile-panel");
-
-      profileTabs.forEach((tab) => {
-        tab.addEventListener("click", () => {
-          const selectedPanel = `panel-${tab.dataset.panel}`;
-          profileTabs.forEach((item) => item.setAttribute("aria-pressed", String(item === tab)));
-          profilePanels.forEach((panel) => {
-            panel.hidden = panel.id !== selectedPanel;
-          });
-        });
-      });
-    </script>
+    <script src="script.js"></script>
   </body>
 </html>

@@ -726,8 +726,87 @@ main {
   text-align: center;
 }
 
+.profile-panel.has-listings {
+  display: block;
+  min-height: 0;
+  padding: 0;
+  background: transparent;
+  text-align: left;
+}
+
 .profile-panel[hidden] {
   display: none;
+}
+
+.profile-empty-state[hidden],
+.profile-listing-grid[hidden] {
+  display: none;
+}
+
+.profile-listing-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 28px 20px;
+}
+
+.profile-listing-card {
+  min-width: 0;
+}
+
+.profile-listing-image {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  background: #eeeeee;
+}
+
+.profile-listing-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.profile-listing-info {
+  display: grid;
+  gap: 4px;
+  padding-top: 12px;
+  color: var(--black);
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.profile-panel .profile-listing-info p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.profile-listing-info > strong:last-of-type {
+  font-size: 14px;
+}
+
+.profile-listing-delete {
+  justify-self: start;
+  margin-top: 6px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 12px;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+
+.profile-listing-delete:hover {
+  color: var(--black);
+}
+
+.profile-panel .profile-storage-message {
+  margin: 16px 0 0;
+  color: #a00000;
+  font-size: 13px;
 }
 
 .profile-panel h2 {
