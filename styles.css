@@ -238,6 +238,12 @@ main {
   row-gap: 0;
 }
 
+#daily-picks-grid {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  column-gap: min(2vw, 30px);
+  row-gap: 36px;
+}
+
 .product-card {
   min-width: 0;
   min-height: 0;
@@ -292,6 +298,27 @@ main {
   color: var(--muted);
   font-size: 14px;
   font-weight: 600;
+}
+
+.daily-pick-info {
+  display: grid;
+  gap: 3px;
+  padding-top: 10px;
+  color: var(--black);
+  font-size: 13px;
+  line-height: 1.35;
+  text-align: left;
+}
+
+.daily-pick-info strong:last-child {
+  color: #333333;
+  font-size: 14px;
+}
+
+.daily-pick-info p {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 400;
 }
 
 .no-results {
@@ -726,6 +753,11 @@ main {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
+  #daily-picks-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: 16px;
+  }
+
   .catalog-section {
     margin-bottom: 64px;
   }
@@ -817,6 +849,12 @@ main {
   .product-grid {
     column-gap: 12px;
     row-gap: 32px;
+  }
+
+  #daily-picks-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 12px;
+    row-gap: 24px;
   }
 
   .product-image {
