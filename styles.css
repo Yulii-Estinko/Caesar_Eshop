@@ -264,46 +264,10 @@ main {
   background-position: 99% 40%;
 }
 
-.product-image-womens-1,
-.product-image-womens-2,
-.product-image-womens-3,
-.product-image-womens-4,
-.product-image-womens-5,
-.product-image-womens-6 {
-  aspect-ratio: 1;
-  background-image: url("shop womenswear.png");
-  background-size: 683% auto;
-  background-position-y: 65.7%;
-}
-
-.product-image-womens-1 {
-  background-position-x: 1.2%;
-}
-
-.product-image-womens-2 {
-  background-position-x: 20.7%;
-}
-
-.product-image-womens-3 {
-  background-position-x: 40.1%;
-}
-
-.product-image-womens-4 {
-  background-position-x: 59.6%;
-}
-
-.product-image-womens-5 {
-  background-position-x: 79%;
-}
-
-.product-image-womens-6 {
-  background-position-x: 98.5%;
-}
-
-#womenswear-grid {
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  column-gap: min(2vw, 30px);
-  row-gap: 0;
+.womenswear-banner {
+  display: block;
+  width: 100%;
+  height: auto;
 }
 
 .product-image:hover {
@@ -775,11 +739,6 @@ main {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  #womenswear-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    row-gap: 24px;
-  }
-
   .catalog-section {
     margin-bottom: 64px;
   }
@@ -867,12 +826,6 @@ main {
   .product-grid {
     column-gap: 12px;
     row-gap: 32px;
-  }
-
-  #womenswear-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: 12px;
-    row-gap: 24px;
   }
 
   .product-image {
