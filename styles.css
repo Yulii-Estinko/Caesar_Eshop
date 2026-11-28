@@ -321,6 +321,26 @@ main {
   font-weight: 400;
 }
 
+.load-more-button {
+  display: block;
+  min-height: 46px;
+  margin: 52px auto 16px;
+  padding: 0 30px;
+  border: 1px solid #333333;
+  border-radius: 0;
+  background: var(--white);
+  color: var(--black);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+.load-more-button:hover {
+  background: var(--black);
+  color: var(--white);
+}
+
 .no-results {
   margin: 40px 42px;
   color: var(--muted);
