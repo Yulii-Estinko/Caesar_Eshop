@@ -175,9 +175,17 @@ a {
   height: 42px;
   align-items: center;
   justify-content: center;
+  vertical-align: middle;
   color: #111111;
   text-decoration: none;
   transition: color 150ms ease;
+}
+
+.chat-link img {
+  width: 22px;
+  height: auto;
+  display: block;
+  object-fit: contain;
 }
 
 .chat-link svg {
