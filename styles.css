@@ -227,7 +227,8 @@ main {
   align-items: start;
 }
 
-#menswear-grid {
+#menswear-grid,
+#womenswear-grid {
   grid-template-columns: repeat(6, minmax(0, 1fr));
   column-gap: min(2vw, 30px);
   row-gap: 0;
@@ -256,12 +257,6 @@ main {
   height: 100%;
   object-fit: contain;
   object-position: center;
-}
-
-.womenswear-banner {
-  display: block;
-  width: 100%;
-  height: auto;
 }
 
 .product-image:hover {
