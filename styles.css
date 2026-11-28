@@ -219,6 +219,10 @@ main {
   font-weight: 800;
 }
 
+#womenswear-heading {
+  margin-top: 92px;
+}
+
 .product-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -724,6 +728,10 @@ main {
 
   .catalog-section {
     margin-bottom: 64px;
+  }
+
+  #womenswear-heading {
+    margin-top: 64px;
   }
 
   .catalog-main {
