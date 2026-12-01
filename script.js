@@ -199,9 +199,11 @@ function initLoadMore() {
   };
 
   button.addEventListener("click", () => {
-    remainingProducts.forEach(renderProduct);
-    remainingProducts.length = 0;
-    button.hidden = true;
+    const nextProducts = remainingProducts.splice(0, 6);
+    nextProducts.forEach(renderProduct);
+    if (remainingProducts.length === 0) {
+      button.hidden = true;
+    }
   });
 }
 
