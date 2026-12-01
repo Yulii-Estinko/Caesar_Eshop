@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="View a designer fashion listing on CAESAR." />
+    <title>Product — CAESAR</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="product-page">
+    <header class="site-header">
+      <a class="brand" href="index.html" aria-label="CAESAR — home">CAESAR</a>
+      <form class="search" id="search-form" role="search">
+        <button class="search-icon" type="submit" aria-label="Search">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="10.5" cy="10.5" r="6.5"></circle>
+            <path d="M15.5 15.5 21 21"></path>
+          </svg>
+        </button>
+        <label class="sr-only" for="search-input">Search products</label>
+        <input id="search-input" type="search" placeholder="Search..." autocomplete="off" />
+        <button type="submit">SEARCH</button>
+      </form>
+      <nav class="header-actions" aria-label="Main navigation">
+        <a class="outline-button" href="signup.html">SIGN UP</a>
+        <a href="#" style="margin: 0 15px; display: inline-flex; align-items: center; vertical-align: middle;" title="Messages">
+          <img src="chat_icon.jpg" alt="Chat" width="44" height="44" style="width: 44px !important; height: 44px !important; max-width: none !important; display: block; object-fit: contain;">
+        </a>
+        <a class="outline-button" href="sell.html">SELL</a>
+      </nav>
+      <a class="profile-button" href="profile.html" aria-label="User profile">
+        <svg viewBox="0 0 48 48" aria-hidden="true">
+          <circle cx="24" cy="24" r="22"></circle>
+          <circle cx="24" cy="18" r="6.5"></circle>
+          <path d="M12 38c1.1-7.2 5.6-11 12-11s10.9 3.8 12 11"></path>
+        </svg>
+      </a>
+    </header>
+
+    <main class="product-detail-main">
+      <nav class="product-breadcrumb" aria-label="Breadcrumb">
+        <a href="index.html">Shop</a>
+        <span aria-hidden="true">/</span>
+        <span>Product</span>
+      </nav>
+
+      <section class="product-detail" id="product-detail" aria-label="Product details">
+        <div class="product-gallery">
+          <div class="product-thumbnails" aria-label="Product photos">
+            <button class="product-thumbnail" type="button" aria-label="View product photo 1" aria-pressed="true">
+              <img alt="" />
+            </button>
+            <button class="product-thumbnail" type="button" aria-label="View product photo 2" aria-pressed="false">
+              <img alt="" />
+            </button>
+            <button class="product-thumbnail" type="button" aria-label="View product photo 3" aria-pressed="false">
+              <img alt="" />
+            </button>
+          </div>
+          <div class="product-main-photo">
+            <img id="product-main-image" alt="" />
+            <span class="product-image-placeholder" aria-hidden="true">CAESAR</span>
+          </div>
+        </div>
+
+        <div class="product-summary">
+          <p class="product-brand" id="product-brand">Amiri</p>
+          <h1 id="product-title">Shotgun hoodie</h1>
+          <div class="product-condition-line">
+            <span id="product-size">Size M</span>
+            <span aria-hidden="true">·</span>
+            <span id="product-condition">Very good</span>
+          </div>
+
+          <div class="product-pricing">
+            <strong id="product-price">$200</strong>
+            <del id="product-original-price">$250</del>
+          </div>
+          <p class="product-price-note">Shipping and taxes calculated at checkout</p>
+
+          <div class="product-actions">
+            <button class="product-offer-button" type="button">OFFER</button>
+            <button class="product-message-button" type="button">MESSAGE</button>
+          </div>
+
+          <section class="product-detail-section" aria-labelledby="seller-description-heading">
+            <h2 id="seller-description-heading">Seller Description</h2>
+            <p id="product-description"></p>
+          </section>
+
+          <dl class="product-attributes">
+            <div>
+              <dt>Color</dt>
+              <dd id="product-color">Not specified</dd>
+            </div>
+            <div>
+              <dt>Category</dt>
+              <dd id="product-category">Clothing</dd>
+            </div>
+          </dl>
+
+          <section class="product-detail-section product-measurements" aria-labelledby="measurements-heading">
+            <h2 id="measurements-heading">Measurements</h2>
+            <p>Measurements have not been provided by the seller.</p>
+            <button class="product-measurements-button" type="button">REQUEST MEASUREMENTS</button>
+          </section>
+        </div>
+      </section>
+
+      <p class="product-unavailable" id="product-unavailable" hidden>
+        This product is no longer available. <a href="index.html">Back to shop</a>
+      </p>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>

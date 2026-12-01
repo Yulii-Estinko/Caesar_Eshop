@@ -1,4 +1,59 @@
 const LISTINGS_STORAGE_KEY = "caesar_user_listings";
+const ACTIVE_PRODUCT_STORAGE_KEY = "active_product";
+
+function getProductFromCard(card) {
+  const savedProduct = card.dataset.productData;
+  if (savedProduct) {
+    return JSON.parse(savedProduct);
+  }
+
+  const image = card.querySelector(".product-image img");
+  const info = card.querySelector(".daily-pick-info");
+  const brand = info?.querySelector("strong:first-child")?.textContent.trim() || "";
+  const title = info?.querySelector("p")?.textContent.trim() || card.dataset.name || "";
+  const price = info?.querySelector("strong:last-child")?.textContent.trim() || "";
+  const gridId = card.closest(".product-grid")?.id || "";
+  const category = gridId === "menswear-grid" ? "Menswear" : gridId === "womenswear-grid" ? "Womenswear" : "Clothing";
+
+  return {
+    brand,
+    title,
+    price: price.replace(/^[^\d]*/, ""),
+    currency: price.match(/^[^\d]*/)?.[0] || "$",
+    category,
+    size: "",
+    condition: "",
+    color: "",
+    description: "",
+    image: image?.src || ""
+  };
+}
+
+function initProductNavigation() {
+  document.addEventListener("click", (event) => {
+    const card = event.target.closest(".product-card, .profile-listing-card");
+    if (!card || event.target.closest(".profile-listing-delete")) {
+      return;
+    }
+
+    event.preventDefault();
+    try {
+      const product = getProductFromCard(card);
+      localStorage.setItem(ACTIVE_PRODUCT_STORAGE_KEY, JSON.stringify(product));
+      window.location.assign("product.html");
+    } catch (error) {
+      console.error("Could not open this product.", error);
+    }
+  });
+
+  document.addEventListener("keydown", (event) => {
+    const card = event.target.closest(".profile-listing-card");
+    if (card && (event.key === "Enter" || event.key === " ")) {
+      event.preventDefault();
+      card.click();
+    }
+  });
+}
 
 function getUserListings() {
   const savedListings = localStorage.getItem(LISTINGS_STORAGE_KEY);
@@ -140,6 +195,7 @@ function initSellForm() {
         condition: formData.get("condition"),
         color: formData.get("color").trim(),
         price: formData.get("price"),
+        currency: "€",
         description: formData.get("description").trim(),
         image
       };
@@ -179,6 +235,10 @@ function initProfile() {
       listings.forEach((listing) => {
         const card = document.createElement("article");
         card.className = "profile-listing-card";
+        card.tabIndex = 0;
+        card.setAttribute("role", "link");
+        card.setAttribute("aria-label", `View ${listing.brand || ""} ${listing.title || "product"}`.trim());
+        card.dataset.productData = JSON.stringify(listing);
 
         const imageContainer = document.createElement("div");
         imageContainer.className = "profile-listing-image";
@@ -245,6 +305,72 @@ function initProfile() {
   renderListings();
 }
 
+function initProductDetail() {
+  const detail = document.querySelector("#product-detail");
+  if (!detail) {
+    return;
+  }
+
+  const product = (() => {
+    try {
+      const savedProduct = localStorage.getItem(ACTIVE_PRODUCT_STORAGE_KEY);
+      return savedProduct ? JSON.parse(savedProduct) : null;
+    } catch (error) {
+      console.error("Could not load the selected product.", error);
+      return null;
+    }
+  })();
+
+  if (!product || typeof product !== "object") {
+    detail.hidden = true;
+    document.querySelector("#product-unavailable").hidden = false;
+    return;
+  }
+
+  const setText = (selector, value, fallback = "Not specified") => {
+    const element = detail.querySelector(selector);
+    element.textContent = typeof value === "string" && value.trim() ? value : fallback;
+  };
+  const image = typeof product.image === "string" ? product.image : "";
+  const priceValue = String(product.price ?? "").trim();
+  const formattedPrice = priceValue ? `${product.currency || "$"}${priceValue}` : "";
+  const numericPrice = Number.parseFloat(String(product.price || "").replace(/[^\d.]/g, ""));
+  const originalPrice = Number.isFinite(numericPrice) && numericPrice > 0
+    ? `${product.currency || "$"}${(numericPrice * 1.25).toFixed(2).replace(/\.00$/, "")}`
+    : "";
+
+  setText("#product-brand", product.brand, "Designer");
+  setText("#product-title", product.title, "Untitled item");
+  setText("#product-size", product.size);
+  setText("#product-condition", product.condition);
+  setText("#product-category", product.category);
+  setText("#product-color", product.color);
+  setText("#product-description", product.description, `A pre-owned ${product.brand || "designer"} ${product.title || "item"}.`);
+  setText("#product-price", formattedPrice, "Price unavailable");
+
+  const originalPriceElement = detail.querySelector("#product-original-price");
+  originalPriceElement.textContent = originalPrice;
+  originalPriceElement.hidden = !originalPrice;
+
+  const mainImage = detail.querySelector("#product-main-image");
+  mainImage.src = image;
+  mainImage.alt = `${product.brand || ""} ${product.title || "Product photo"}`.trim();
+  mainImage.hidden = !image;
+  detail.querySelector(".product-image-placeholder").hidden = Boolean(image);
+  detail.querySelectorAll(".product-thumbnail img").forEach((thumbnail) => {
+    thumbnail.src = image;
+    thumbnail.alt = `${product.title || "Product"} photo`;
+  });
+
+  const thumbnailButtons = detail.querySelectorAll(".product-thumbnail");
+  thumbnailButtons.forEach((button) => {
+    button.addEventListener("click", () => {
+      thumbnailButtons.forEach((thumbnail) => thumbnail.setAttribute("aria-pressed", String(thumbnail === button)));
+      mainImage.src = button.querySelector("img").src;
+    });
+  });
+}
+
 function initProfileTabs() {
   const profileTabs = document.querySelectorAll(".profile-tabs button");
   const profilePanels = document.querySelectorAll(".profile-panel");
@@ -263,3 +389,5 @@ initSearch();
 initSellForm();
 initProfile();
 initProfileTabs();
+initProductNavigation();
+initProductDetail();
