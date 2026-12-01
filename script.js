@@ -10,9 +10,9 @@ const originalDailyProducts = [
   { brand: "Marithe & Francois Girbaud", title: "Skirt", description: "Dark denim skirt with a classic five-pocket design and straight silhouette.", price: "100", size: "S", condition: "Used", color: "Blue", category: "Bottoms", gender: "womenswear", cat: "bottoms", image: "Marithe&Francois_Girbaud.jpg" },
   { brand: "Dior", title: "Hoodie", description: "Dark zip-front hoodie with a drawstring hood, ribbed cuffs and front pockets.", price: "125", size: "M", condition: "Used", color: "Black", category: "Hoodies", gender: "unisex", cat: "hoodies", image: "Dior_ziphoodie.jpg" },
   { brand: "GGL", title: "Y2K bag", description: "Compact shoulder bag with a zip closure and a distinctive Y2K silhouette.", price: "95", size: "OS", condition: "Used", color: "Black", category: "Bags", gender: "womenswear", cat: "bags", image: "GGL_Bag.jpg" },
-  { brand: "Balenciaga", title: "T-shirt", description: "Black short-sleeve cotton T-shirt with a relaxed, oversized fit.", price: "140", size: "L", condition: "Used", color: "Black", category: "Tops", gender: "unisex", cat: "tops", image: "Balenciaga_tshirt.jpg" },
+  { brand: "Balenciaga", title: "T-shirt", description: "Black short-sleeve cotton T-shirt with a relaxed, oversized fit.", price: "140", size: "L", condition: "Used", color: "Black", category: "Tops", gender: "unisex", cat: "t-shirts", image: "Balenciaga_tshirt.jpg" },
   { brand: "Burberry", title: "Puffer jacket", description: "Black quilted puffer jacket with a high collar, zip fastening and insulated padding.", price: "180", size: "M", condition: "Used", color: "Black", category: "Outerwear", gender: "unisex", cat: "outerwear", image: "Burberry_puffer_jacket.jpg" },
-  { brand: "Loro Piana", title: "Silk shirt", description: "Lightweight silk button-up shirt with a pointed collar and long sleeves.", price: "120", size: "M", condition: "Used", color: "Blue", category: "Tops", gender: "menswear", cat: "tops", image: "Loro_Piana_shirt.jpg" }
+  { brand: "Loro Piana", title: "Silk shirt", description: "Lightweight silk button-up shirt with a pointed collar and long sleeves.", price: "120", size: "M", condition: "Used", color: "Blue", category: "Tops", gender: "menswear", cat: "t-shirts", image: "Loro_Piana_shirt.jpg" }
 ];
 const extraProducts = [
   { brand: "AAPE by A Bathing Ape", title: "Logo Zip Sweater", description: "Black zip-front cotton sweater with a bold AAPE logo, ribbed cuffs and hem.", price: "130", size: "L", condition: "Used", color: "Black", category: "Hoodies", gender: "menswear", cat: "hoodies", image: "Aape.png", fallback: "mens_hoodies.webp" },
@@ -61,7 +61,7 @@ function getProductFromCard(card) {
 function initProductNavigation() {
   document.addEventListener("click", (event) => {
     const card = event.target.closest(".product-card, .profile-listing-card");
-    if (!card || event.target.closest(".profile-listing-delete")) {
+    if (!card || event.target.closest(".profile-listing-delete") || event.target.closest('a[href^="category.html"]')) {
       return;
     }
 
@@ -236,7 +236,7 @@ function initCategoryPage() {
   const gender = params.get("gender") === "womenswear" ? "womenswear" : "menswear";
   const category = params.get("cat") || "tops";
   const categoryLabels = {
-    tops: "Tops",
+    "t-shirts": "Tops / T-Shirts",
     hoodies: "Hoodies",
     outerwear: "Outerwear",
     bottoms: "Bottoms",
@@ -244,14 +244,13 @@ function initCategoryPage() {
     accessories: "Accessories",
     bags: "Bags"
   };
-  const categoryLabel = categoryLabels[category] || "Tops";
-  const categoryProducts = allDailyProducts.filter((product) => product.cat === category);
-  let matches = categoryProducts.filter((product) => product.gender === gender || product.gender === "unisex");
-  if (matches.length === 0) {
-    matches = categoryProducts;
-  }
+  const normalizedCategory = category === "tops" ? "t-shirts" : category;
+  const categoryLabel = categoryLabels[normalizedCategory] || "Tops / T-Shirts";
+  const matches = allDailyProducts.filter((product) =>
+    product.cat === normalizedCategory && (product.gender === gender || product.gender === "unisex")
+  );
 
-  document.querySelector("#category-title").textContent = `${gender === "menswear" ? "Menswear" : "Womenswear"} — ${categoryLabel}`;
+  document.querySelector("#category-title").textContent = `${gender === "menswear" ? "Menswear" : "Womenswear"}: ${categoryLabel}`;
   document.querySelector("#category-count").textContent = `${matches.length} ${matches.length === 1 ? "item" : "items"}`;
   document.querySelector("#category-empty").hidden = matches.length > 0;
   matches.forEach((product) => grid.append(createCatalogProductCard(product)));
