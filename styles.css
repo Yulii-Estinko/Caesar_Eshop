@@ -401,6 +401,11 @@ main {
   background-color: #f2f2f2;
 }
 
+.load-more-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
 .no-results {
   margin: 40px 42px;
   color: var(--muted);
