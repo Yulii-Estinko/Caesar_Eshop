@@ -1,30 +1,18 @@
 const LISTINGS_STORAGE_KEY = "caesar_user_listings";
 const ACTIVE_PRODUCT_STORAGE_KEY = "active_product";
 const extraProducts = [
-  { brand: "Rick Owens", title: "Leather Jacket", description: "Black lambskin leather biker jacket with an asymmetric zip front and silver-tone hardware.", price: 520, size: "L", condition: "Used", color: "Black", category: "Outerwear", image: "https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=900&q=85", fallback: "mens_jacket.jpg" },
-  { brand: "Chrome Hearts", title: "Graphic T-Shirt", description: "Black short-sleeve cotton T-shirt with a bold white gothic cross graphic on the front.", price: 420, size: "M", condition: "Like New", color: "Black", category: "Tops", image: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=900&q=85", fallback: "Balenciaga_tshirt.jpg" },
-  { brand: "Raf Simons", title: "Oversized Hoodie", description: "Relaxed-fit heavyweight pullover hoodie with a roomy hood and front kangaroo pocket.", price: 390, size: "XL", condition: "Used", color: "Grey", category: "Sweatshirts", image: "https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=900&q=85", fallback: "Amiri_hoodie.jpg" },
-  { brand: "Prada", title: "Leather Sneakers", description: "Low-top black leather sneakers with lace-up closure and a clean, minimal profile.", price: 610, size: "L", condition: "Like New", color: "Black", category: "Shoes", image: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=900&q=85", fallback: "mens_shoes.jpg" },
-  { brand: "Diesel", title: "Distressed Denim Jeans", description: "Blue straight-leg denim jeans with a faded wash, classic five-pocket construction and distressed detailing.", price: 180, size: "L", condition: "Used", color: "Blue", category: "Jeans", image: "https://images.unsplash.com/photo-1541099649105-f69ad21f3246?auto=format&fit=crop&w=900&q=85", fallback: "mens_jeans.jpg" },
-  { brand: "True Religion", title: "Denim Jacket", description: "Blue cotton denim trucker jacket with contrast stitching, button front and chest pockets.", price: 220, size: "L", condition: "Used", color: "Blue", category: "Outerwear", image: "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=900&q=85", fallback: "mens_jacket.jpg" },
-  { brand: "Carhartt WIP", title: "Canvas Work Jacket", description: "Brown duck-canvas work jacket with a pointed collar, zip closure and utility pockets.", price: 160, size: "M", condition: "Used", color: "Brown", category: "Outerwear", image: "https://images.unsplash.com/photo-1544923246-77307dd654cb?auto=format&fit=crop&w=900&q=85", fallback: "mens_jacket.jpg" },
-  { brand: "Maison Margiela", title: "Replica Sneakers", description: "White low-top leather sneakers with tonal laces, suede detailing and a gum rubber sole.", price: 480, size: "M", condition: "Like New", color: "White", category: "Shoes", image: "https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=900&q=85", fallback: "mens_shoes.jpg" },
-  { brand: "Acronym", title: "Technical Shell Jacket", description: "Black lightweight technical shell jacket with a high collar, weather-resistant fabric and utility pockets.", price: 650, size: "L", condition: "Like New", color: "Black", category: "Outerwear", image: "https://images.unsplash.com/photo-1544923246-77307dd654cb?auto=format&fit=crop&w=900&q=85", fallback: "mens_jacket.jpg" },
-  { brand: "Arc'teryx", title: "GORE-TEX Shell Jacket", description: "Blue hooded technical shell jacket with a full-length zip, adjustable cuffs and waterproof construction.", price: 540, size: "M", condition: "Used", color: "Blue", category: "Outerwear", image: "https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=900&q=85", fallback: "mens_jacket.jpg" },
-  { brand: "Vetements", title: "Oversized Logo T-Shirt", description: "Oversized black cotton T-shirt with short sleeves, dropped shoulders and a white logo print.", price: 350, size: "XL", condition: "Used", color: "Black", category: "Tops", image: "https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?auto=format&fit=crop&w=900&q=85", fallback: "Balenciaga_tshirt.jpg" },
-  { brand: "BAPE", title: "Camo Zip Hoodie", description: "Full-zip cotton hoodie in green camouflage print with a drawstring hood and front pockets.", price: 300, size: "L", condition: "Like New", color: "Green", category: "Sweatshirts", image: "https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=900&q=85", fallback: "Amiri_hoodie.jpg" },
-  { brand: "Undercover", title: "Printed Long Sleeve T-Shirt", description: "Black cotton long-sleeve T-shirt with a large illustrated graphic printed across the chest.", price: 210, size: "M", condition: "Used", color: "Black", category: "Tops", image: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=900&q=85", fallback: "Balenciaga_tshirt.jpg" },
-  { brand: "Number (N)ine", title: "Distressed Zip Hoodie", description: "Charcoal cotton zip-front hoodie with a washed finish, drawstring hood and front hand pockets.", price: 440, size: "L", condition: "Used", color: "Charcoal", category: "Sweatshirts", image: "https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=900&q=85", fallback: "Amiri_hoodie.jpg" },
-  { brand: "Saint Laurent", title: "Suede Chelsea Boots", description: "Black suede ankle boots with elastic side gores, a rounded toe and a low stacked heel.", price: 590, size: "XL", condition: "Like New", color: "Black", category: "Shoes", image: "https://images.unsplash.com/photo-1608256246200-53e635b5b65f?auto=format&fit=crop&w=900&q=85", fallback: "mens_shoes.jpg" },
-  { brand: "Our Legacy", title: "Cotton Overshirt", description: "Olive green cotton button-front overshirt with a pointed collar and two chest pockets.", price: 240, size: "M", condition: "Used", color: "Olive", category: "Shirts", image: "https://images.unsplash.com/photo-1598033129183-c4f50c736f10?auto=format&fit=crop&w=900&q=85", fallback: "Loro_Piana_shirt.jpg" },
-  { brand: "Issey Miyake", title: "Pleated Trousers", description: "Black relaxed-fit trousers with a straight leg, elasticated waist and fine pleated texture.", price: 460, size: "M", condition: "Like New", color: "Black", category: "Trousers", image: "https://images.unsplash.com/photo-1473966968600-fa801b869a1a?auto=format&fit=crop&w=900&q=85", fallback: "mens_jeans.jpg" },
-  { brand: "Balenciaga", title: "Leather City Bag", description: "Black soft leather shoulder bag with rounded handles, zip closure and silver-tone hardware.", price: 630, size: "L", condition: "Used", color: "Black", category: "Bags", image: "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=900&q=85", fallback: "GGL_Bag.jpg" },
-  { brand: "Comme des Garçons", title: "Striped Button-Up Shirt", description: "Blue and white striped cotton button-up shirt with a pointed collar and long sleeves.", price: 190, size: "S", condition: "Used", color: "Blue", category: "Shirts", image: "https://images.unsplash.com/photo-1598033129183-c4f50c736f10?auto=format&fit=crop&w=900&q=85", fallback: "Loro_Piana_shirt.jpg" },
-  { brand: "Stone Island", title: "Cargo Shorts", description: "Black cotton cargo shorts with side flap pockets, belt loops and a straight hem.", price: 210, size: "L", condition: "Like New", color: "Black", category: "Shorts", image: "https://images.unsplash.com/photo-1591195853828-11db59a44f6b?auto=format&fit=crop&w=900&q=85", fallback: "Stone_island_shorts.jpg" },
-  { brand: "Amiri", title: "Bandana Print Sneakers", description: "Low-top canvas sneakers with a black bandana-print upper, lace-up front and rubber sole.", price: 410, size: "L", condition: "Used", color: "Black", category: "Shoes", image: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=900&q=85", fallback: "mens_shoes.jpg" },
-  { brand: "Giorgio Armani", title: "Wool Blazer", description: "Dark navy single-breasted wool blazer with notched lapels, two-button fastening and flap pockets.", price: 280, size: "L", condition: "Used", color: "Navy", category: "Tailoring", image: "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=900&q=85", fallback: "mens_jacket.jpg" },
-  { brand: "The North Face", title: "Down Puffer Jacket", description: "Black quilted down puffer jacket with a stand collar, full zip closure and insulated baffles.", price: 260, size: "XL", condition: "Like New", color: "Black", category: "Outerwear", image: "https://images.unsplash.com/photo-1544923246-77307dd654cb?auto=format&fit=crop&w=900&q=85", fallback: "Burberry_puffer_jacket.jpg" },
-  { brand: "Levi's", title: "501 Straight Jeans", description: "Blue classic straight-leg denim jeans with a button fly, five-pocket styling and a faded wash.", price: 95, size: "XL", condition: "Used", color: "Blue", category: "Jeans", image: "https://images.unsplash.com/photo-1541099649105-f69ad21f3246?auto=format&fit=crop&w=900&q=85", fallback: "mens_jeans.jpg" }
+  { brand: "AAPE by A Bathing Ape", title: "Logo Zip Sweater", description: "Black zip-front cotton sweater with a bold AAPE logo, ribbed cuffs and hem.", price: "130", size: "L", condition: "Used", color: "Black", category: "Sweatshirts", image: "Aape.png", fallback: "mens_hoodies.webp" },
+  { brand: "Billabong", title: "Vintage Red Hoodie", description: "Red vintage pullover hoodie with a relaxed fit, drawstring hood and front kangaroo pocket.", price: "65", size: "L", condition: "Used", color: "Red", category: "Sweatshirts", image: "Billabong.png", fallback: "Billabong_hoodie.jpg" },
+  { brand: "Billabong", title: "Surf Boardshorts", description: "Black Billabong surf boardshorts with a lightweight quick-dry finish and comfortable elastic waist.", price: "45", size: "M", condition: "Used", color: "Black", category: "Shorts", image: "Billabong_shorts.png", fallback: "Stone_island_shorts.jpg" },
+  { brand: "Burberry", title: "Glossy Down Puffer Jacket", description: "Black glossy quilted down puffer jacket with a high collar, full zip closure and insulated construction.", price: "290", size: "M", condition: "Used", color: "Black", category: "Outerwear", image: "Burberry.png", fallback: "Burberry_puffer_jacket.jpg" },
+  { brand: "Chrome Hearts", title: "Sleeve Cross Print Hoodie", description: "White pullover hoodie featuring gothic cross graphics printed along the sleeves and a drawstring hood.", price: "580", size: "L", condition: "Used", color: "White", category: "Sweatshirts", image: "Chrome_Hearts.png", fallback: "Amiri_hoodie.jpg" },
+  { brand: "Gaudi", title: "Beige Leather Boots", description: "Beige leather ankle boots with a rounded toe, side zip fastening and a low block heel.", price: "145", size: "40", condition: "Used", color: "White", category: "Shoes", image: "Gaudi.png", fallback: "mens_shoes.jpg" },
+  { brand: "Golden Goose", title: "Francy High-Top Sneakers", description: "White leather Francy high-top sneakers with lace-up fronts, ankle straps and a worn-in finish.", price: "240", size: "42", condition: "Used", color: "White", category: "Shoes", image: "Golden Goose.png", fallback: "mens_shoes.jpg" },
+  { brand: "Gucci", title: "Vintage Square Watch", description: "Vintage Gucci square wristwatch with a grey-toned face, metal case and classic bracelet strap.", price: "320", size: "OS", condition: "Used", color: "Grey", category: "Accessories", image: "Gucci.png", fallback: "mens_accessories.jpg" },
+  { brand: "Louis Vuitton", title: "Monogram Crossbody Bag", description: "Brown Louis Vuitton monogram canvas crossbody bag with a long shoulder strap and zip closure.", price: "490", size: "OS", condition: "Used", color: "Brown", category: "Bags", image: "Louis Vuitton.png", fallback: "GGL_Bag.jpg" },
+  { brand: "Saint Laurent", title: "Patent Leather Heeled Boots", description: "Black patent leather ankle boots with a pointed toe, side zip fastening and a high heel.", price: "380", size: "39", condition: "Used", color: "Black", category: "Shoes", image: "Saint Laurent.png", fallback: "womens_sneakers.jpg" },
+  { brand: "Stone Island", title: "Garment Dyed Zip Hoodie", description: "Grey garment-dyed cotton zip hoodie with a stand collar, full-length zip and ribbed trims.", price: "230", size: "L", condition: "Used", color: "Grey", category: "Sweatshirts", image: "Stone Island.png", fallback: "mens_hoodies.webp" },
+  { brand: "The North Face", title: "1996 Retro Nuptse Camo Jacket", description: "Green camouflage 1996 Retro Nuptse down jacket with a packable hood, baffle quilting and front zip.", price: "210", size: "M", condition: "Used", color: "Green", category: "Outerwear", image: "The Nroth Face.png", fallback: "Burberry_puffer_jacket.jpg" }
 ];
 
 function getProductFromCard(card) {
@@ -173,7 +161,7 @@ function initLoadMore() {
       brand: product.brand,
       title: product.title,
       description: product.description,
-      price: String(product.price),
+      price: product.price,
       currency: "$",
       size: product.size,
       condition: product.condition,
@@ -184,7 +172,7 @@ function initLoadMore() {
     });
 
     const imageLink = document.createElement("a");
-    imageLink.className = "product-image";
+    imageLink.className = "product-image daily-pick-image";
     imageLink.href = "#";
     imageLink.setAttribute("aria-label", `${product.brand} ${product.title}`);
 
@@ -211,17 +199,9 @@ function initLoadMore() {
   };
 
   button.addEventListener("click", () => {
-    for (let index = remainingProducts.length - 1; index > 0; index -= 1) {
-      const randomIndex = Math.floor(Math.random() * (index + 1));
-      [remainingProducts[index], remainingProducts[randomIndex]] = [remainingProducts[randomIndex], remainingProducts[index]];
-    }
-
-    const batch = remainingProducts.splice(0, 12);
-    batch.forEach(renderProduct);
-    if (remainingProducts.length === 0) {
-      button.textContent = "NO MORE ITEMS";
-      button.disabled = true;
-    }
+    remainingProducts.forEach(renderProduct);
+    remainingProducts.length = 0;
+    button.hidden = true;
   });
 }
 

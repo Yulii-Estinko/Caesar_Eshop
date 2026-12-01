@@ -293,6 +293,14 @@ main {
   row-gap: 36px;
 }
 
+#daily-picks-grid .product-image {
+  aspect-ratio: 3 / 4;
+}
+
+#daily-picks-grid .product-image img {
+  object-fit: cover;
+}
+
 .product-card {
   min-width: 0;
   min-height: 0;
