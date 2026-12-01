@@ -1,19 +1,34 @@
 const LISTINGS_STORAGE_KEY = "caesar_user_listings";
 const ACTIVE_PRODUCT_STORAGE_KEY = "active_product";
-const extraProducts = [
-  { brand: "AAPE by A Bathing Ape", title: "Logo Zip Sweater", description: "Black zip-front cotton sweater with a bold AAPE logo, ribbed cuffs and hem.", price: "130", size: "L", condition: "Used", color: "Black", category: "Sweatshirts", image: "Aape.png", fallback: "mens_hoodies.webp" },
-  { brand: "Billabong", title: "Vintage Red Hoodie", description: "Red vintage pullover hoodie with a relaxed fit, drawstring hood and front kangaroo pocket.", price: "65", size: "L", condition: "Used", color: "Red", category: "Sweatshirts", image: "Billabong.png", fallback: "Billabong_hoodie.jpg" },
-  { brand: "Billabong", title: "Surf Boardshorts", description: "Black Billabong surf boardshorts with a lightweight quick-dry finish and comfortable elastic waist.", price: "45", size: "M", condition: "Used", color: "Black", category: "Shorts", image: "Billabong_shorts.png", fallback: "Stone_island_shorts.jpg" },
-  { brand: "Burberry", title: "Glossy Down Puffer Jacket", description: "Black glossy quilted down puffer jacket with a high collar, full zip closure and insulated construction.", price: "290", size: "M", condition: "Used", color: "Black", category: "Outerwear", image: "Burberry.png", fallback: "Burberry_puffer_jacket.jpg" },
-  { brand: "Chrome Hearts", title: "Sleeve Cross Print Hoodie", description: "White pullover hoodie featuring gothic cross graphics printed along the sleeves and a drawstring hood.", price: "580", size: "L", condition: "Used", color: "White", category: "Sweatshirts", image: "Chrome_Hearts.png", fallback: "Amiri_hoodie.jpg" },
-  { brand: "Gaudi", title: "Beige Leather Boots", description: "Beige leather ankle boots with a rounded toe, side zip fastening and a low block heel.", price: "145", size: "40", condition: "Used", color: "White", category: "Shoes", image: "Gaudi.png", fallback: "mens_shoes.jpg" },
-  { brand: "Golden Goose", title: "Francy High-Top Sneakers", description: "White leather Francy high-top sneakers with lace-up fronts, ankle straps and a worn-in finish.", price: "240", size: "42", condition: "Used", color: "White", category: "Shoes", image: "Golden Goose.png", fallback: "mens_shoes.jpg" },
-  { brand: "Gucci", title: "Vintage Square Watch", description: "Vintage Gucci square wristwatch with a grey-toned face, metal case and classic bracelet strap.", price: "320", size: "OS", condition: "Used", color: "Grey", category: "Accessories", image: "Gucci.png", fallback: "mens_accessories.jpg" },
-  { brand: "Louis Vuitton", title: "Monogram Crossbody Bag", description: "Brown Louis Vuitton monogram canvas crossbody bag with a long shoulder strap and zip closure.", price: "490", size: "OS", condition: "Used", color: "Brown", category: "Bags", image: "Louis Vuitton.png", fallback: "GGL_Bag.jpg" },
-  { brand: "Saint Laurent", title: "Patent Leather Heeled Boots", description: "Black patent leather ankle boots with a pointed toe, side zip fastening and a high heel.", price: "380", size: "39", condition: "Used", color: "Black", category: "Shoes", image: "Saint Laurent.png", fallback: "womens_sneakers.jpg" },
-  { brand: "Stone Island", title: "Garment Dyed Zip Hoodie", description: "Grey garment-dyed cotton zip hoodie with a stand collar, full-length zip and ribbed trims.", price: "230", size: "L", condition: "Used", color: "Grey", category: "Sweatshirts", image: "Stone Island.png", fallback: "mens_hoodies.webp" },
-  { brand: "The North Face", title: "1996 Retro Nuptse Camo Jacket", description: "Green camouflage 1996 Retro Nuptse down jacket with a packable hood, baffle quilting and front zip.", price: "210", size: "M", condition: "Used", color: "Green", category: "Outerwear", image: "The Nroth Face.png", fallback: "Burberry_puffer_jacket.jpg" }
+const originalDailyProducts = [
+  { brand: "Salvatore Ferragamo", title: "Fur boots", description: "Brown leather ankle boots with a plush fur lining and a rounded toe.", price: "130", size: "39", condition: "Used", color: "Brown", category: "Footwear", gender: "womenswear", cat: "footwear", image: "Salvatore_Ferragamo_boots.jpg" },
+  { brand: "Stone Island", title: "Cargo shorts", description: "Black cotton cargo shorts with a relaxed fit and utility pockets.", price: "140", size: "M", condition: "Used", color: "Black", category: "Bottoms", gender: "menswear", cat: "bottoms", image: "Stone_island_shorts.jpg" },
+  { brand: "A.S.98", title: "Camo boots", description: "Brown leather lace-up boots with a camouflage finish and rugged sole.", price: "175", size: "42", condition: "Used", color: "Brown", category: "Footwear", gender: "menswear", cat: "footwear", image: "A.S.98_boots.jpg" },
+  { brand: "Amiri", title: "Shotgun hoodie", description: "Black graphic pullover hoodie with a drawstring hood and kangaroo pocket.", price: "200", size: "L", condition: "Used", color: "Black", category: "Hoodies", gender: "menswear", cat: "hoodies", image: "Amiri_hoodie.jpg" },
+  { brand: "Billabong", title: "Vintage hoodie", description: "Vintage cotton pullover hoodie with a relaxed fit and front kangaroo pocket.", price: "70", size: "L", condition: "Used", color: "Blue", category: "Hoodies", gender: "unisex", cat: "hoodies", image: "Billabong_hoodie.jpg" },
+  { brand: "Christian Louboutin", title: "Heels", description: "Black leather pointed-toe high heels with a slim heel and elegant silhouette.", price: "135", size: "39", condition: "Used", color: "Black", category: "Footwear", gender: "womenswear", cat: "footwear", image: "Christian_heels.jpg" },
+  { brand: "Marithe & Francois Girbaud", title: "Skirt", description: "Dark denim skirt with a classic five-pocket design and straight silhouette.", price: "100", size: "S", condition: "Used", color: "Blue", category: "Bottoms", gender: "womenswear", cat: "bottoms", image: "Marithe&Francois_Girbaud.jpg" },
+  { brand: "Dior", title: "Hoodie", description: "Dark zip-front hoodie with a drawstring hood, ribbed cuffs and front pockets.", price: "125", size: "M", condition: "Used", color: "Black", category: "Hoodies", gender: "unisex", cat: "hoodies", image: "Dior_ziphoodie.jpg" },
+  { brand: "GGL", title: "Y2K bag", description: "Compact shoulder bag with a zip closure and a distinctive Y2K silhouette.", price: "95", size: "OS", condition: "Used", color: "Black", category: "Bags", gender: "womenswear", cat: "bags", image: "GGL_Bag.jpg" },
+  { brand: "Balenciaga", title: "T-shirt", description: "Black short-sleeve cotton T-shirt with a relaxed, oversized fit.", price: "140", size: "L", condition: "Used", color: "Black", category: "Tops", gender: "unisex", cat: "tops", image: "Balenciaga_tshirt.jpg" },
+  { brand: "Burberry", title: "Puffer jacket", description: "Black quilted puffer jacket with a high collar, zip fastening and insulated padding.", price: "180", size: "M", condition: "Used", color: "Black", category: "Outerwear", gender: "unisex", cat: "outerwear", image: "Burberry_puffer_jacket.jpg" },
+  { brand: "Loro Piana", title: "Silk shirt", description: "Lightweight silk button-up shirt with a pointed collar and long sleeves.", price: "120", size: "M", condition: "Used", color: "Blue", category: "Tops", gender: "menswear", cat: "tops", image: "Loro_Piana_shirt.jpg" }
 ];
+const extraProducts = [
+  { brand: "AAPE by A Bathing Ape", title: "Logo Zip Sweater", description: "Black zip-front cotton sweater with a bold AAPE logo, ribbed cuffs and hem.", price: "130", size: "L", condition: "Used", color: "Black", category: "Hoodies", gender: "menswear", cat: "hoodies", image: "Aape.png", fallback: "mens_hoodies.webp" },
+  { brand: "Billabong", title: "Vintage Red Hoodie", description: "Red vintage pullover hoodie with a relaxed fit, drawstring hood and front kangaroo pocket.", price: "65", size: "L", condition: "Used", color: "Red", category: "Hoodies", gender: "unisex", cat: "hoodies", image: "Billabong.png", fallback: "Billabong_hoodie.jpg" },
+  { brand: "Billabong", title: "Surf Boardshorts", description: "Black Billabong surf boardshorts with a lightweight quick-dry finish and comfortable elastic waist.", price: "45", size: "M", condition: "Used", color: "Black", category: "Bottoms", gender: "menswear", cat: "bottoms", image: "Billabong_shorts.png", fallback: "Stone_island_shorts.jpg" },
+  { brand: "Burberry", title: "Glossy Down Puffer Jacket", description: "Black glossy quilted down puffer jacket with a high collar, full zip closure and insulated construction.", price: "290", size: "M", condition: "Used", color: "Black", category: "Outerwear", gender: "unisex", cat: "outerwear", image: "Burberry.png", fallback: "Burberry_puffer_jacket.jpg" },
+  { brand: "Chrome Hearts", title: "Sleeve Cross Print Hoodie", description: "White pullover hoodie featuring gothic cross graphics printed along the sleeves and a drawstring hood.", price: "580", size: "L", condition: "Used", color: "White", category: "Hoodies", gender: "menswear", cat: "hoodies", image: "Chrome_Hearts.png", fallback: "Amiri_hoodie.jpg" },
+  { brand: "Gaudi", title: "Beige Leather Boots", description: "Beige leather ankle boots with a rounded toe, side zip fastening and a low block heel.", price: "145", size: "40", condition: "Used", color: "White", category: "Footwear", gender: "womenswear", cat: "footwear", image: "Gaudi.png", fallback: "mens_shoes.jpg" },
+  { brand: "Golden Goose", title: "Francy High-Top Sneakers", description: "White leather Francy high-top sneakers with lace-up fronts, ankle straps and a worn-in finish.", price: "240", size: "42", condition: "Used", color: "White", category: "Footwear", gender: "unisex", cat: "footwear", image: "Golden Goose.png", fallback: "mens_shoes.jpg" },
+  { brand: "Gucci", title: "Vintage Square Watch", description: "Vintage Gucci square wristwatch with a grey-toned face, metal case and classic bracelet strap.", price: "320", size: "OS", condition: "Used", color: "Grey", category: "Accessories", gender: "unisex", cat: "accessories", image: "Gucci.png", fallback: "mens_accessories.jpg" },
+  { brand: "Louis Vuitton", title: "Monogram Crossbody Bag", description: "Brown Louis Vuitton monogram canvas crossbody bag with a long shoulder strap and zip closure.", price: "490", size: "OS", condition: "Used", color: "Brown", category: "Bags", gender: "womenswear", cat: "bags", image: "Louis Vuitton.png", fallback: "GGL_Bag.jpg" },
+  { brand: "Saint Laurent", title: "Patent Leather Heeled Boots", description: "Black patent leather ankle boots with a pointed toe, side zip fastening and a high heel.", price: "380", size: "39", condition: "Used", color: "Black", category: "Footwear", gender: "womenswear", cat: "footwear", image: "Saint Laurent.png", fallback: "womens_sneakers.jpg" },
+  { brand: "Stone Island", title: "Garment Dyed Zip Hoodie", description: "Grey garment-dyed cotton zip hoodie with a stand collar, full-length zip and ribbed trims.", price: "230", size: "L", condition: "Used", color: "Grey", category: "Hoodies", gender: "menswear", cat: "hoodies", image: "Stone Island.png", fallback: "mens_hoodies.webp" },
+  { brand: "The North Face", title: "1996 Retro Nuptse Camo Jacket", description: "Green camouflage 1996 Retro Nuptse down jacket with a packable hood, baffle quilting and front zip.", price: "210", size: "M", condition: "Used", color: "Green", category: "Outerwear", gender: "menswear", cat: "outerwear", image: "The Nroth Face.png", fallback: "Burberry_puffer_jacket.jpg" }
+];
+const allDailyProducts = [...originalDailyProducts, ...extraProducts];
 
 function getProductFromCard(card) {
   const savedProduct = card.dataset.productData;
@@ -145,6 +160,55 @@ function initSearch() {
   });
 }
 
+function createCatalogProductCard(product) {
+  const card = document.createElement("article");
+  card.className = "product-card";
+  card.dataset.name = product.title;
+  card.dataset.productData = JSON.stringify({
+    brand: product.brand,
+    title: product.title,
+    description: product.description,
+    price: product.price,
+    currency: "$",
+    size: product.size,
+    condition: product.condition,
+    color: product.color,
+    category: product.category,
+    gender: product.gender,
+    cat: product.cat,
+    image: product.image,
+    fallback: product.fallback || ""
+  });
+
+  const imageLink = document.createElement("a");
+  imageLink.className = "product-image daily-pick-image";
+  imageLink.href = "#";
+  imageLink.setAttribute("aria-label", `${product.brand} ${product.title}`);
+
+  const image = document.createElement("img");
+  image.src = product.image;
+  image.alt = `${product.color} ${product.title}`;
+  if (product.fallback) {
+    image.onerror = () => {
+      image.onerror = null;
+      image.src = product.fallback;
+    };
+  }
+  imageLink.append(image);
+
+  const info = document.createElement("div");
+  info.className = "daily-pick-info";
+  const brand = document.createElement("strong");
+  brand.textContent = product.brand;
+  const title = document.createElement("p");
+  title.textContent = product.title;
+  const price = document.createElement("strong");
+  price.textContent = `$${product.price}`;
+  info.append(brand, title, price);
+  card.append(imageLink, info);
+  return card;
+}
+
 function initLoadMore() {
   const grid = document.querySelector("#daily-picks-grid");
   const button = document.querySelector(".load-more-button");
@@ -153,58 +217,44 @@ function initLoadMore() {
   }
 
   const remainingProducts = [...extraProducts];
-  const renderProduct = (product) => {
-    const card = document.createElement("article");
-    card.className = "product-card";
-    card.dataset.name = product.title;
-    card.dataset.productData = JSON.stringify({
-      brand: product.brand,
-      title: product.title,
-      description: product.description,
-      price: product.price,
-      currency: "$",
-      size: product.size,
-      condition: product.condition,
-      color: product.color,
-      category: product.category,
-      image: product.image,
-      fallback: product.fallback
-    });
-
-    const imageLink = document.createElement("a");
-    imageLink.className = "product-image daily-pick-image";
-    imageLink.href = "#";
-    imageLink.setAttribute("aria-label", `${product.brand} ${product.title}`);
-
-    const image = document.createElement("img");
-    image.src = product.image;
-    image.alt = `${product.color} ${product.title}`;
-    image.onerror = () => {
-      image.onerror = null;
-      image.src = product.fallback;
-    };
-    imageLink.append(image);
-
-    const info = document.createElement("div");
-    info.className = "daily-pick-info";
-    const brand = document.createElement("strong");
-    brand.textContent = product.brand;
-    const title = document.createElement("p");
-    title.textContent = product.title;
-    const price = document.createElement("strong");
-    price.textContent = `$${product.price}`;
-    info.append(brand, title, price);
-    card.append(imageLink, info);
-    grid.append(card);
-  };
-
   button.addEventListener("click", () => {
     const nextProducts = remainingProducts.splice(0, 6);
-    nextProducts.forEach(renderProduct);
+    nextProducts.forEach((product) => grid.append(createCatalogProductCard(product)));
     if (remainingProducts.length === 0) {
       button.hidden = true;
     }
   });
+}
+
+function initCategoryPage() {
+  const grid = document.querySelector("#category-grid");
+  if (!grid) {
+    return;
+  }
+
+  const params = new URLSearchParams(window.location.search);
+  const gender = params.get("gender") === "womenswear" ? "womenswear" : "menswear";
+  const category = params.get("cat") || "tops";
+  const categoryLabels = {
+    tops: "Tops",
+    hoodies: "Hoodies",
+    outerwear: "Outerwear",
+    bottoms: "Bottoms",
+    footwear: "Footwear",
+    accessories: "Accessories",
+    bags: "Bags"
+  };
+  const categoryLabel = categoryLabels[category] || "Tops";
+  const categoryProducts = allDailyProducts.filter((product) => product.cat === category);
+  let matches = categoryProducts.filter((product) => product.gender === gender || product.gender === "unisex");
+  if (matches.length === 0) {
+    matches = categoryProducts;
+  }
+
+  document.querySelector("#category-title").textContent = `${gender === "menswear" ? "Menswear" : "Womenswear"} — ${categoryLabel}`;
+  document.querySelector("#category-count").textContent = `${matches.length} ${matches.length === 1 ? "item" : "items"}`;
+  document.querySelector("#category-empty").hidden = matches.length > 0;
+  matches.forEach((product) => grid.append(createCatalogProductCard(product)));
 }
 
 function initSellForm() {
@@ -474,6 +524,7 @@ function initProfileTabs() {
 
 initSearch();
 initLoadMore();
+initCategoryPage();
 initSellForm();
 initProfile();
 initProfileTabs();
