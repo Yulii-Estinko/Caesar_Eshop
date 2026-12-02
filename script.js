@@ -29,6 +29,19 @@ const extraProducts = [
   { brand: "The North Face", title: "1996 Retro Nuptse Camo Jacket", description: "Green camouflage 1996 Retro Nuptse down jacket with a packable hood, baffle quilting and front zip.", price: "210", size: "M", condition: "Used", color: "Green", category: "Outerwear", gender: "menswear", cat: "outerwear", image: "The Nroth Face.png", fallback: "Burberry_puffer_jacket.jpg" }
 ];
 const allDailyProducts = [...originalDailyProducts, ...extraProducts];
+const categoryOnlyProducts = [
+  { brand: "Acne Studios", title: "Logo Stamp White T-Shirt", description: "Clean white cotton t-shirt with minimalist center chest Acne Studios logo.", price: "145", size: "L", condition: "Used", color: "White", category: "Tops", gender: "menswear", cat: "t-shirts", image: "AcneStudiotshirt.png" },
+  { brand: "BAPE", title: "Multicolor Camo Ape Head Tee", description: "Classic black BAPE t-shirt featuring colorful camo circular Ape Head graphic.", price: "110", size: "L", condition: "Used", color: "Black", category: "Tops", gender: "menswear", cat: "t-shirts", image: "bapetshirt.png" },
+  { brand: "FTP", title: "Gold Logo Black T-Shirt", description: "Rare FTP black tee with metallic gold chest logo print.", price: "75", size: "XL", condition: "Used", color: "Black", category: "Tops", gender: "menswear", cat: "t-shirts", image: "FtpTshirt.png" },
+  { brand: "Maison Margiela", title: "Archive Numbers Print Oversized Tee", description: "Cream oversized Maison Margiela t-shirt with signature calendar numbers graphic.", price: "210", size: "L", condition: "Used", color: "White", category: "Tops", gender: "menswear", cat: "t-shirts", image: "Maisonmargielatshirt.png" },
+  { brand: "Number (N)ine", title: "Double Skull Graphic T-Shirt", description: "Archive Number (N)ine black tee with iconic double skull chest print.", price: "195", size: "M", condition: "Used", color: "Black", category: "Tops", gender: "menswear", cat: "t-shirts", image: "number(N)ine.png" },
+  { brand: "Raf Simons", title: "Contrast Collar Green Polo Shirt", description: "Raf Simons emerald green polo shirt with black contrast collar and logo patch.", price: "240", size: "M", condition: "Used", color: "Green", category: "Tops", gender: "menswear", cat: "t-shirts", image: "rafsimonstshirt.png" },
+  { brand: "Rick Owens", title: "DRKSHDW Double Layer Longsleeve", description: "Rick Owens DRKSHDW washed charcoal grey layered longsleeve t-shirt.", price: "260", size: "L", condition: "Used", color: "Grey", category: "Tops", gender: "menswear", cat: "t-shirts", image: "RickOwens t shirt.png" },
+  { brand: "Supreme", title: "Striped Rugby Polo Longsleeve", description: "Supreme pink and yellow striped rugby longsleeve polo with chest logo.", price: "135", size: "L", condition: "Used", color: "Pink", category: "Tops", gender: "menswear", cat: "t-shirts", image: "supremelongsleeve.png" },
+  { brand: "Supreme", title: "Portrait Graphic Heather Grey Tee", description: "Supreme heather grey t-shirt with dark portrait graphic print on front.", price: "85", size: "M", condition: "Used", color: "Grey", category: "Tops", gender: "menswear", cat: "t-shirts", image: "supremetshirt.png" },
+  { brand: "Vetements", title: "Neon Yellow Logo Print T-Shirt", description: "Oversized Vetements neon yellow t-shirt with classic chest branding.", price: "280", size: "L", condition: "Used", color: "Yellow", category: "Tops", gender: "menswear", cat: "t-shirts", image: "Vetementstshirt.png" }
+];
+const categoryProducts = [...allDailyProducts, ...categoryOnlyProducts];
 
 function getProductFromCard(card) {
   const savedProduct = card.dataset.productData;
@@ -246,7 +259,7 @@ function initCategoryPage() {
   };
   const normalizedCategory = category === "tops" ? "t-shirts" : category;
   const categoryLabel = categoryLabels[normalizedCategory] || "Tops / T-Shirts";
-  const matches = allDailyProducts.filter((product) =>
+  const matches = categoryProducts.filter((product) =>
     product.cat === normalizedCategory && (product.gender === gender || product.gender === "unisex")
   );
 
