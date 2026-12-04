@@ -165,14 +165,75 @@ function initSearch() {
     return;
   }
 
+  const searchResultsGrid = document.querySelector("#search-results-grid");
+  const catalogSections = document.querySelectorAll(".catalog-section");
+  const normalizeSearchText = (value) => String(value || "")
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^a-z0-9]/g, "");
+  const getInitials = (value) => String(value || "")
+    .toLowerCase()
+    .match(/[a-z0-9]+/g)
+    ?.map((word) => word[0])
+    .join("") || "";
+  const matchesProduct = (product, query) => {
+    const queryTerms = query.trim().split(/\s+/).map(normalizeSearchText).filter(Boolean);
+    const searchableFields = [
+      product.brand,
+      product.title,
+      product.description,
+      product.category,
+      product.subcategory,
+      product.subcat,
+      product.cat,
+      product.type
+    ];
+    const searchableText = normalizeSearchText(searchableFields.join(" "));
+    const initials = normalizeSearchText(`${getInitials(product.brand)} ${getInitials(product.title)}`);
+
+    return queryTerms.every((term) => searchableText.includes(term) || initials.includes(term));
+  };
+
   const filterProducts = (query) => {
-    const normalizedQuery = query.trim().toLowerCase();
+    const normalizedQuery = query.trim();
+
+    if (searchResultsGrid) {
+      const isSearching = normalizedQuery.length > 0;
+      catalogSections.forEach((section) => {
+        section.style.display = isSearching ? "none" : "";
+      });
+
+      if (!isSearching) {
+        searchResultsGrid.replaceChildren();
+        searchResultsGrid.style.display = "none";
+        noResults.hidden = true;
+        return;
+      }
+
+      const matches = categoryProducts.filter((product) => matchesProduct(product, normalizedQuery));
+      searchResultsGrid.replaceChildren(...matches.map(createCatalogProductCard));
+      searchResultsGrid.style.display = "grid";
+      noResults.hidden = matches.length > 0;
+      return;
+    }
+
+    const normalizedTerms = normalizedQuery.split(/\s+/).map(normalizeSearchText).filter(Boolean);
     let visibleCount = 0;
 
     document.querySelectorAll(".product-card").forEach((card) => {
-      const name = card.dataset.name.toLowerCase();
-      const description = card.textContent.toLowerCase();
-      const matches = !normalizedQuery || name.includes(normalizedQuery) || description.includes(normalizedQuery);
+      let product = {};
+      try {
+        product = card.dataset.productData ? JSON.parse(card.dataset.productData) : {};
+      } catch (error) {
+        console.error("Could not read product data for search.", error);
+      }
+      const matches = normalizedTerms.length === 0 || matchesProduct({
+        ...product,
+        title: product.title || card.dataset.name,
+        brand: product.brand || card.querySelector(".daily-pick-info strong")?.textContent,
+        description: product.description || card.textContent
+      }, normalizedQuery);
 
       card.hidden = !matches;
       if (matches) {
@@ -191,6 +252,7 @@ function initSearch() {
   searchInput.addEventListener("input", () => {
     filterProducts(searchInput.value);
   });
+  filterProducts(searchInput.value);
 
   document.querySelectorAll(".header-actions button").forEach((button) => {
     button.addEventListener("click", () => button.blur());

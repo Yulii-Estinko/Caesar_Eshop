@@ -43,6 +43,9 @@
     </header>
 
     <main class="catalog-main">
+      <div class="product-grid" id="search-results-grid" aria-live="polite" style="display: none;"></div>
+      <p class="no-results" id="no-results" hidden>No products match your search.</p>
+
       <section class="catalog-section" aria-labelledby="menswear-heading">
         <h1 id="menswear-heading">Shop Menswear</h1>
         <div class="product-grid" id="menswear-grid">
@@ -266,7 +269,6 @@
         </div>
       </section>
 
-      <p class="no-results" id="no-results" hidden>No products match your search.</p>
     </main>
 
     <script src="script.js"></script>
