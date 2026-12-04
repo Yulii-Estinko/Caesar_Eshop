@@ -33,13 +33,20 @@
         <a class="outline-button" href="sell.html">SELL</a>
       </nav>
 
-      <a class="profile-button" href="profile.html" aria-label="User profile">
-        <svg viewBox="0 0 48 48" aria-hidden="true">
-          <circle cx="24" cy="24" r="22"></circle>
-          <circle cx="24" cy="18" r="6.5"></circle>
-          <path d="M12 38c1.1-7.2 5.6-11 12-11s10.9 3.8 12 11"></path>
-        </svg>
-      </a>
+      <div class="profile-menu">
+        <button class="profile-button" type="button" aria-label="User menu" aria-haspopup="true" aria-expanded="false" aria-controls="profile-dropdown">
+          <svg viewBox="0 0 48 48" aria-hidden="true">
+            <circle cx="24" cy="24" r="22"></circle>
+            <circle cx="24" cy="18" r="6.5"></circle>
+            <path d="M12 38c1.1-7.2 5.6-11 12-11s10.9 3.8 12 11"></path>
+          </svg>
+        </button>
+        <div class="profile-dropdown" id="profile-dropdown" role="menu" hidden>
+          <a role="menuitem" href="profile.html">MY PROFILE →</a>
+          <a role="menuitem" href="profile.html?tab=favorites">FAVORITES</a>
+          <button role="menuitem" type="button" data-open-support>SUPPORT</button>
+        </div>
+      </div>
     </header>
 
     <main class="catalog-main">

@@ -610,6 +610,102 @@ function initProductDetail() {
   });
 }
 
+function initProfileMenu() {
+  const menu = document.querySelector(".profile-menu");
+  if (!menu) {
+    return;
+  }
+
+  const toggle = menu.querySelector(".profile-button");
+  const dropdown = menu.querySelector(".profile-dropdown");
+  const supportButton = menu.querySelector("[data-open-support]");
+  const modalMarkup = `
+    <div class="support-modal-backdrop" data-support-backdrop hidden>
+      <section class="support-dialog" role="dialog" aria-modal="true" aria-labelledby="support-title">
+        <button class="support-close" type="button" aria-label="Close support form">×</button>
+        <h2 id="support-title">Contact Support</h2>
+        <form class="support-form">
+          <label for="support-email">
+            Email
+            <input id="support-email" name="email" type="email" autocomplete="email" required />
+          </label>
+          <label for="support-phone">
+            Phone Number
+            <input id="support-phone" name="phone" type="tel" autocomplete="tel" required />
+          </label>
+          <label for="support-message">
+            Message
+            <textarea id="support-message" name="message"></textarea>
+          </label>
+          <button type="submit">SEND REQUEST</button>
+        </form>
+        <p class="support-confirmation" role="status" tabindex="-1" hidden>
+          Request sent! Our team will contact you shortly.
+        </p>
+      </section>
+    </div>`;
+  document.body.insertAdjacentHTML("beforeend", modalMarkup);
+
+  const backdrop = document.querySelector("[data-support-backdrop]");
+  const closeButton = backdrop.querySelector(".support-close");
+  const form = backdrop.querySelector(".support-form");
+  const confirmation = backdrop.querySelector(".support-confirmation");
+  const closeMenu = () => {
+    dropdown.hidden = true;
+    toggle.setAttribute("aria-expanded", "false");
+  };
+  const closeModal = () => {
+    backdrop.hidden = true;
+    toggle.focus();
+  };
+
+  toggle.addEventListener("click", () => {
+    const isOpen = toggle.getAttribute("aria-expanded") === "true";
+    toggle.setAttribute("aria-expanded", String(!isOpen));
+    dropdown.hidden = isOpen;
+  });
+
+  document.addEventListener("click", (event) => {
+    if (!menu.contains(event.target)) {
+      closeMenu();
+    }
+  });
+
+  supportButton.addEventListener("click", () => {
+    closeMenu();
+    form.reset();
+    form.hidden = false;
+    confirmation.hidden = true;
+    backdrop.hidden = false;
+    backdrop.querySelector("#support-email").focus();
+  });
+
+  closeButton.addEventListener("click", closeModal);
+  backdrop.addEventListener("click", (event) => {
+    if (event.target === backdrop) {
+      closeModal();
+    }
+  });
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    form.hidden = true;
+    confirmation.hidden = false;
+    confirmation.focus();
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape") {
+      return;
+    }
+
+    if (!backdrop.hidden) {
+      closeModal();
+    } else {
+      closeMenu();
+    }
+  });
+}
+
 function initProfileTabs() {
   const profileTabs = document.querySelectorAll(".profile-tabs button");
   const profilePanels = document.querySelectorAll(".profile-panel");
@@ -622,6 +718,10 @@ function initProfileTabs() {
       });
     });
   });
+
+  if (new URLSearchParams(window.location.search).get("tab") === "favorites") {
+    document.querySelector('.profile-tabs button[data-panel="favorites"]')?.click();
+  }
 }
 
 initSearch();
@@ -630,5 +730,6 @@ initCategoryPage();
 initSellForm();
 initProfile();
 initProfileTabs();
+initProfileMenu();
 initProductNavigation();
 initProductDetail();
