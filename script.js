@@ -264,14 +264,14 @@ function initLoadMore() {
 }
 
 function initCategoryPage() {
-  const grid = document.querySelector("#category-grid");
+  const grid = document.querySelector("[data-category-grid]");
   if (!grid) {
     return;
   }
 
   const params = new URLSearchParams(window.location.search);
-  const gender = params.get("gender") === "womenswear" ? "womenswear" : "menswear";
-  const category = params.get("cat") || "tops";
+  const gender = (params.get("gender") || "menswear").toLowerCase();
+  const category = (params.get("cat") || "tops").toLowerCase();
   const categoryLabels = {
     "t-shirts": "Tops / T-Shirts",
     hoodies: "Hoodies",
@@ -283,9 +283,13 @@ function initCategoryPage() {
   };
   const normalizedCategory = category === "tops" ? "t-shirts" : category;
   const categoryLabel = categoryLabels[normalizedCategory] || "Tops / T-Shirts";
-  const matches = categoryProducts.filter((product) =>
-    product.cat === normalizedCategory && (product.gender === gender || product.gender === "unisex")
-  );
+  const matches = categoryProducts.filter((product) => {
+    const productCategory = String(product.cat || product.subcat || product.type || product.category || "")
+      .toLowerCase()
+      .replace(/\s+/g, "-");
+    const productGender = String(product.gender || "").toLowerCase();
+    return productCategory === normalizedCategory && (productGender === gender || productGender === "unisex");
+  });
 
   document.querySelector("#category-title").textContent = `${gender === "menswear" ? "Menswear" : "Womenswear"}: ${categoryLabel}`;
   document.querySelector("#category-count").textContent = `${matches.length} ${matches.length === 1 ? "item" : "items"}`;
